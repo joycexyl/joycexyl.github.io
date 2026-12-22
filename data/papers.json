@@ -1,1036 +1,1007 @@
 {
   "papers": [
     {
-      "id": "2612.31335",
-      "title": "One Bond Away: In Silico Training Spectra Turn De Novo Structure Elucidation Into Analog Recall",
+      "id": "2612.34258",
+      "title": "From Marginal Counts to Population Size: A Chicken-Egg Gibbs Sampler for the Binomial N Problem",
       "authors": [
-        "Karol Musielinski",
-        "Fanurs Chi-En Teh",
-        "Artur Dubrawski"
+        "Jung In Kim",
+        "Hyungsuk Tak"
       ],
-      "abstract": "MassSpecGym evaluates de novo molecular structure elucidation with experimental training and test molecules separated by at least ten bond edits, but simulated augmentation can reintroduce close test analogs. In the original ICEBERG augmentation corpus distributed with FRIGID, 63.8% of test molecules have a training neighbor within one edit. To measure the effect of this exposure, we removed either all test analogs or the same number of molecules at random from a common pool. Across three paired MIST training seeds with a fixed structure decoder, mean top-10 recovery fell from 12.12% under random removal to 0.72% under targeted removal, a difference of 11.40 percentage points. To support large-scale training while preserving the benchmark's structural separation, we introduce AURIC, comprising 16,794,327 training entries screened at the ten-edit threshold and 254,511,216 simulated spectra. In a fixed-budget comparison, expanding the screened single-simulator pool improved fingerprint prediction. On the full corpus, a discrete-flow fingerprint predictor also modestly improved mean Tanimoto over MIST, without a consistent gain in structure recovery. With a decoder trained on AURIC structures, both predictors achieved top-10 recovery below 1%, compared with 91.82% when the same decoder received true fingerprints. Spectrum-to-fingerprint inference is therefore the principal recovery bottleneck for the studied models. These findings show that structural separation must extend to simulated augmentation if benchmark accuracy is to measure generalization.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Replicated binomial counts with an unknown common size arise when a fixed population is observed repeatedly but individual identities are unavailable. The conditional distribution of the population size is then nonstandard and has unbounded support. We introduce a data augmentation scheme that replaces this update with draws from standard distributions. Conceptually, the observed count on each occasion is the size of an unobserved set of detected individuals. Conditional on the current population size, the size of the union of these sets is generated sequentially using hypergeometric draws. Poisson splitting then implies that the number of individuals never detected is conditionally Poisson. With beta and gamma priors, all remaining updates are conjugate. We prove that the resulting algorithm is an exact Gibbs sampler for the intended posterior. The construction avoids both enumeration of latent capture histories and numerical truncation of the population size. It also extends directly to occasion-specific detection probabilities. In two examples using animal-count data, the proposed sampler achieves 1.5-3.5 times as many effective samples per CPU second as the competing direct conditional and discrete slice samplers. It also achieves the largest effective sample size under equal CPU-time budgets, even after thinning to match chain lengths.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
-        "cs.LG",
-        "q-bio.QM"
+        "stat.ME",
+        "stat.CO"
       ],
-      "primaryCategory": "cs.LG",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31335v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31335v1",
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34258v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34258v1",
       "doi": null
     },
     {
-      "id": "2612.31299",
-      "title": "Sensitivity Analysis for Treatment Effect Varieties with Application to Difference-in-Differences",
+      "id": "2612.34188",
+      "title": "MorphECG: Mathematical modeling and regional quantification of ECG morphology",
       "authors": [
-        "Philipp Bach",
-        "Victor Chernozhukov",
-        "Sven Klaassen",
-        "Jannis Kueck",
-        "Mara Mattes",
-        "Martin Spindler"
+        "Gopika Praveen",
+        "Ajay Kumar",
+        "David J. Albers",
+        "Deepak K. Agrawal"
       ],
-      "abstract": "Unobserved confounding threatens the credibility of causal results from observational studies. Sensitivity analysis quantifies the possible bias under explicit restrictions on the strength of the confounding. In this paper, we address two challenges that existing approaches face in complex causal settings. First, the definition and interpretation of the sensitivity parameters depend on the causal model and on the target parameter, such as the average treatment effect (ATE), the ATE on the treated (ATT) or the ATE on the untreated (ATU). Sensitivity conclusions are therefore hard to compare across targets. Second, commonly targeted causal parameters are aggregates, that is, weighted averages of effects for subgroups or periods. For aggregates across cohorts and periods, a formal derivation of the omitted variable bias and inference for the resulting bounds are missing. As a leading example, we consider event-study estimands in staggered-adoption difference-in-differences (DiD) designs and provide sensitivity bounds for violations of the parallel-trends assumption. Building on \\citet{BiasBounds}, we introduce a quasi-Gaussian calibration that summarizes selection on unobservables by a single parameter with the same interpretation for what we call treatment effect varieties, such as the ATE, the ATT and the ATU. We propose a stacking construction that yields bias bounds and inference for weighted averages of the effects of single cohorts and periods. We derive Neyman-orthogonal scores for debiased machine learning, report simulation evidence and apply the method to the effect of hospitalizations on out-of-pocket medical spending.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Background: Conventional electrocardiogram (ECG) measurements describe individual waveform features but provide limited information about changes involving several waves. We develop MorphECG to represent the ECG mathematically and quantify morphological deviations in different regions relative to a sinus-rhythm reference. Methods: MorphECG represents the P, Q, R, S, and T waves using 16 parameters. We compare global fitting (GF), local-global fitting (LGF), and iterative refinement (IR) to examine how local waveform information and fitting constraints affect individual wave estimates. Nine model-derived descriptors of timing, width, and relative amplitude are combined to calculate atrioventricular (AV), QRS, and T morphology scores. We analyze 507 ECG windows from LUDB, PTB, CPSC2018, MIT-BIH, and ECG-RDVQ and independently evaluate the method using 381 additional windows from LUDB and PTB-XL. Results: Although IR has a higher reconstruction error than GF, it reduces the median discrepancies with independent LUDB annotations for the P peak from 4.0 to 2.0 ms and QRS span from 97.4 to 16.3 ms. AV scores are higher in first-degree AV block, while QRS and T scores increase in ventricular premature beats across all seven paired MIT-BIH recordings. The T score is more strongly associated with measured QT than the R-T peak gap alone (Spearman correlation: 0.841 versus 0.656). However, nominal T width differs from annotated duration, and higher QRS scores in PTB-XL recordings reported as normal indicate sensitivity to reference calibration. Conclusions: MorphECG provides a component-based representation of ECG morphology and quantifies regional changes beyond individual ECG intervals. Further refinement and validation of component estimation and reference calibration are needed to establish its broader applicability.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "eess.SP",
+        "math.NA",
+        "q-bio.QM",
+        "q-bio.TO"
+      ],
+      "primaryCategory": "eess.SP",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34188v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34188v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34178",
+      "title": "Trigonometric Quantile Regression With Missing Values and Its Impact on Quantile Spectral Analysis",
+      "authors": [
+        "Ta-Hsin Li"
+      ],
+      "abstract": "The quantile spectrum is a recently proposed statistical method for spectral analysis of time series. Among its main advantages over the conventional covariance-based spectrum is its ability to detect certain nonlinear serial dependence. Trigonometric quantile regression (TQR) plays an important role in quantile spectral analysis. This article contributes to the further development of the quantile spectral analysis methodology by highlighting and demonstrating the ability of TQR to accommodate missing values without resorting to imputation. In particular, the article shows that the asymptotic distribution of the TQR solution is not affected by removing the instances with missing values from TQR as long as the missing values are randomly located and their number is deterministic and grows with the length of the time series at a slower pace than its square root. The article also reports the result of a simulation study on a TQR-based autoregression (AR) estimator of the quantile spectrum, which shows that simply removing the missing values from TQR can produce competitive AR estimates in comparison with filling the missing values by exponentially weighted moving average or ARMA-based Kalman filter. The article provides a real-data example where TQR is employed in calendar-based cycle analysis of financial time series.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34178v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34178v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34151",
+      "title": "When conditional independence screening prevents structural recovery in bivariate vector autoregressions",
+      "authors": [
+        "Marco Reale",
+        "Anna Lin",
+        "Granville Tunnicliffe Wilson",
+        "Chris Price",
+        "Blair Robertson"
+      ],
+      "abstract": "We characterise when conditional independence screening excludes a link from the unique sparsest bivariate Gaussian structural vector autoregression. This first occurs at lag order two. Near cancellation, we derive a sharp recovery threshold and its limiting transition probabilities.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "math.ST",
+        "stat.ME"
+      ],
+      "primaryCategory": "math.ST",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34151v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34151v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34126",
+      "title": "Nearly Log-Concave Density Estimation",
+      "authors": [
+        "Dohyeong Ki",
+        "Arlene K. H. Kim",
+        "Adityanand Guntuboyina"
+      ],
+      "abstract": "Log-concave maximum likelihood estimation is a central method in shape-constrained density estimation. Its applicability is limited, however, because log-concave densities are necessarily unimodal, whereas many densities in practice are multimodal. We propose a relaxation of log-concavity that accommodates multimodality while preserving the convexity of the maximum likelihood problem. Specifically, we replace the requirement that $(\\log f)'$ be nonincreasing with an upper bound $V \\ge 0$ on its positive variation, where $V$ is a tuning parameter. Taking $V = 0$ recovers log-concavity, while allowing $V > 0$ accommodates a broad class of multimodal densities. We refer to maximum likelihood estimation under this constraint as nearly log-concave density estimation. We show that the estimator exists, is unique, and is characterized by a finite-dimensional convex optimization problem. When the true density satisfies the constraint and has a finite moment of order greater than two, the estimator attains the rate $n^{-4/5}$, up to a logarithmic factor, under both squared Hellinger and Kullback$\\unicode{x2013}$Leibler losses. A minimax lower bound establishes near-optimality of this rate and shows that, unlike in the log-concave case, additional restrictions are necessary for uniform consistency when $V > 0$. Simulations and an application to exoplanet radii demonstrate the competitive performance of the proposed estimator.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "math.ST",
+        "stat.ME"
+      ],
+      "primaryCategory": "math.ST",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34126v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34126v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34117",
+      "title": "Adaptive MOSUM: Testing for Multiscale Change-Points in High-Dimensional Time Series",
+      "authors": [
+        "Jiaqi Li",
+        "Hangcen Zou",
+        "Michel Ferreira Cardia Haddad",
+        "Likai Chen"
+      ],
+      "abstract": "This paper proposes an adaptive moving sum (A-MOSUM) procedure for detecting changes at multiple scales in high-dimensional time series. The moving sum (MOSUM) method is widely used for multiple change-point detection, but its performance depends critically on the choice of window size. Short windows help distinguish closely spaced changes, while long windows help detect weak, isolated changes. The proposed procedure aggregates MOSUM statistics across components using an $\\ell^2$-norm and takes the maximum over locations and bandwidths. A central challenge is to account for temporal and cross-sectional dependence in calibrating the multiscale maximum. We establish a Gaussian approximation under weak dependence and show that, after componentwise standardization, a single scalar adjustment suffices to calibrate the entire multiscale scan. With sufficiently many time series, cross-sectional averaging enables accurate calibration even for short temporal windows. We develop a feasible calibration procedure and establish its asymptotic validity and power. For the oracle procedure, we establish consistency of the estimated number and locations of change points and derive uniform error bounds for the estimated jump sizes. We illustrate the proposed method through simulation studies and an analysis of COVID-19 data across age groups in Brazil.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME",
+        "math.ST"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34117v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34117v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34100",
+      "title": "Data-informed modelling with partial differential equations",
+      "authors": [
+        "Eamon Conway",
+        "Matthew J Simpson"
+      ],
+      "abstract": "Partial differential equation (PDE) models are widely used to study processes in physics, chemistry, biology and engineering. A central challenge in applying PDE models is estimating unknown model parameters from observed data. Conventional parameter estimation approaches, such as maximum likelihood estimation and Markov chain Monte Carlo sampling, typically require repeated numerical solutions of the governing PDE at different parameter values, which can be computationally prohibitive. Here, we develop a generalised profiling framework for estimating the parameters and solutions of linear and nonlinear PDE models with observation models from the exponential family of distributions. Our approach combines tensor-product B-splines, iteratively reweighted least squares and Gauss--Newton optimisation to incorporate the governing PDE directly into the parameter estimation procedure. We demonstrate the framework using four practical PDE models with both additive Gaussian and non-Gaussian observation models, obtaining accurate parameter and solution estimates without explicitly solving the governing PDEs. The code required to reproduce all examples in this article is publicly available in a GitHub repository.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME",
+        "stat.AP"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34100v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34100v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34077",
+      "title": "Randomization Tests That Condition on High-Dimensional Covariate Balance",
+      "authors": [
+        "Zixian Zhao",
+        "Per Johansson"
+      ],
+      "abstract": "Randomized experiments are frequently conducted with modest sample sizes, yet statistical inference typically relies on Neyman-based methods and their large-sample approximations. Fisher randomization tests (FRTs) provide an alternative framework for exact finite-population inference under the sharp null hypothesis. However, if the realized treatment assignment exhibits substantial covariate imbalance, unconditional FRTs can suffer from severe conditional size distortions and reduced power. When baseline covariates are available, a natural question is whether the evidence against the null hypothesis remains compelling given the observed covariate imbalance. Conditioning on exact covariate balance addresses this question for a few discrete covariates, but becomes infeasible when covariates are continuous or numerous. This paper develops an approximate conditional Fisher randomization test (CFRT) based on an observed-centered Mahalanobis discrepancy, implemented via rejection sampling. Within a finite-population framework that evaluates calibration across prespecified covariate-imbalance strata, we characterize the asymptotic conditional and overall rejection probabilities, derive explicit non-asymptotic bounds on neighborhood approximation distortion, and establish local-alternative power gains over unconditional tests. To accommodate high-dimensional candidate covariates, we precede conditioning with arm-specific Lasso selection. Monte Carlo simulations in low- and high-dimensional designs, together with an application to a randomized clinical resuscitation training trial, demonstrate more uniform conditional calibration and efficiency gains over existing randomization tests. The empirical application further illustrates how conventional regression adjustment can alter both treatment-effect estimates and statistical conclusions.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34077v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34077v1",
+      "doi": null
+    },
+    {
+      "id": "2612.34049",
+      "title": "Triple Differences in Political Science: Effect Modification, Causal Moderation, and Negative Control",
+      "authors": [
+        "Jingyu Zhang",
+        "Tianzhu Qin",
+        "Yiqing Xu"
+      ],
+      "abstract": "Political scientists often interact a treatment with a moderator in a two-way fixed effects (TWFE) regression, a strategy colloquially known as triple differences. Researchers use this specification for four distinct purposes: (a) estimating effects within moderator-defined groups, (b) comparing effects across groups, (c) asking whether changing the moderator alters the effect, and (d) isolating one group's effect using a placebo group to remove shared bias. Although each purpose relies on distinct identifying assumptions, published studies routinely conflate them and rarely state or test what their claims require. We formalize all four uses, derive their identifying conditions, show when TWFE regressions fail to recover the target estimands, and propose imputation estimators with diagnostic plots. An audit and reanalyses of articles in leading journals document these gaps. We recommend starting from the estimand, focusing on claims observational data can support, and testing identifying assumptions with held-out placebo periods.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME",
+        "econ.EM"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34049v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.34049v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33974",
+      "title": "Model-estimation error and the reliability of model-derived player metrics: evidence from soccer and basketball",
+      "authors": [
+        "Tianyu Guan",
+        "Yang Zhou",
+        "Haixu Wang"
+      ],
+      "abstract": "When a player metric is evaluated on the same games used to fit its model, holding the model fixed can distort estimates of both reliability and uncertainty. In a Gaussian random-effects model, when a player's fitted parameter enters the metric positively, as in value metrics with player parameters, fitting once overstates reliability and fixed-model intervals are too narrow; when it enters negatively, as in above-expected metrics with player offsets, reliability is understated, possibly sign-reversed. In general pipelines the direction also depends on a covariance condition and how fitting changes the metric's spread across players. In pre-registered analyses, fitting once gives a basketball possession-value metric reliability 0.70 where refitting gives 0.49, and shots above expectation with shooter offsets 0.12 where refitting gives 0.28; in a pre-registered replication it reports -0.75 for passes completed above expectation where refitting gives 0.69. In exploratory analyses, placebo players without true differences get 0.44 from fitting once and 0.02 from refitting (possession value), and fitting once favors published style features in an action-value model (0.34 to 0.59) that refitting does not support (0.33 to 0.20). Half-season pipeline reliability should be estimated by refitting in each half, and standard errors checked on refitted, never fit-once, metrics.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.AP"
+      ],
+      "primaryCategory": "stat.AP",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33974v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33974v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33966",
+      "title": "Simultaneous inference for high-dimensional factor models",
+      "authors": [
+        "Yuqi Zhang",
+        "Matteo Barigozzi",
+        "Haeran Cho"
+      ],
+      "abstract": "We study simultaneous inference for loadings, factors and common components of approximate factor models for high-dimensional time series. We focus on principal component estimators in a setting where both the sample size $n$ and the cross-sectional dimension $p$ increase jointly, while the number of factors remains fixed. We first derive finite-sample error bounds for the estimators of loadings and factors, with which we establish non-asymptotic Gaussian approximation results for the maximum estimation errors of all three targets while permitting both temporal and cross-sectional dependence. These approximations lay the foundation for constructing confidence intervals with simultaneous coverage over the entire loading matrix, factor sequence, or the common components across all cross-sections and time stamps. To this end, we propose calibration methods utilising multiplier bootstrap and regularised estimation of the large covariance matrix of the limiting Gaussian distribution. We demonstrate their good performance on simulated datasets as well as in an application to monthly state-level employment growth rates in the United States.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME",
+        "econ.EM"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33966v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33966v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33937",
+      "title": "Auditing Rule-Out Safety at a Decision Threshold",
+      "authors": [
+        "T. Duy Nguyen-Hien",
+        "Wee Sun Lee"
+      ],
+      "abstract": "Risk predictors often support threshold policies. Such policies take no action on cases with scores below the decision threshold, where a low average event rate can conceal a narrower interval in which action would be worthwhile. We define rule-out safety relative to a collection of below-threshold score sets, requiring that taking action for cases whose scores lie in any one set cannot reduce the expected cost of false negatives and false positives. To audit this condition, we study how many independent observations from the population are needed to detect a small event-rate excess throughout an unknown interval. When the score distribution is known and continuous, we prove a sample-size lower bound and construct an algorithm with a matching upper bound using confidence bounds for bin event rates. The required sample grows inversely with the fraction of affected cases and the square of the excess, with a logarithmic cost for the unknown location. To cover event-rate excesses that hold only on average, we extend the algorithm to test intervals formed by consecutive bins, with additional logarithmic factors. We also use simultaneous confidence bounds to establish rule-out safety for unions of prespecified score bins at every decision threshold.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "cs.LG",
+        "math.ST",
+        "stat.ME"
+      ],
+      "primaryCategory": "cs.LG",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33937v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33937v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33933",
+      "title": "AI-Generated Regressors in Two-Way Fixed Effects Panels: Validation-Based Estimation and Inference",
+      "authors": [
+        "Jiti Gao",
+        "Yufeng Mao",
+        "Yayi Yan"
+      ],
+      "abstract": "Generative AI is increasingly used to construct regressors from unstructured data for two-way fixed effects panels, but nonclassical measurement error can bias estimates and invalidate inference. Addressing such error with validation data is nonstandard in this setting for both estimation and inference: the within transformation introduces cross-observation products across individuals and dates, while existing HAC inference robust to serial and cross-sectional dependence requires full-panel observations of the true regressor. We propose a validation design that measures the true regressor on randomly sampled rectangles of two individuals and two dates. Double-difference products over these rectangles not only recover the within-transformed moments without restricting measurement error, but also reconstruct the unobserved date-specific cross-sectional sums to enable HAC inference. The AI proxy enters as a control variate with a weight chosen to minimize the validation variance of the coefficient of interest. We establish asymptotic normality and consistent adjusted HAC inference even when the validated share vanishes, and derive inference on the control-variate weight to assess whether the AI proxy improves estimation precision. In an application to U.S. stock returns, the positive next-month predictability of news sentiment measured by generative AI disappears after validation, while the AI proxy reduces the estimated variance of the sentiment coefficient by 53\\% relative to validation alone.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
         "econ.EM"
       ],
       "primaryCategory": "econ.EM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31299v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31299v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33933v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33933v1",
       "doi": null
     },
     {
-      "id": "2612.31211",
-      "title": "Topology of spatiotemporal trajectories",
+      "id": "2612.33918",
+      "title": "Optimal Variance Swaps",
       "authors": [
-        "Katherine Benjamin",
-        "Oliver Gäfvert",
-        "Hamid Rahkooy",
-        "Silviana Amethyst",
-        "Heather A. Harrington"
+        "Emanuele Luzzi",
+        "Paul Schneider",
+        "Rohan Sen"
       ],
-      "abstract": "Persistent homology (PH) is a tool in topological data analysis which describes the shape of data sets at multiple scales. While PH has been hugely successful, its applications have typically focused on static spatial behavior of natural systems. For real world applicability, it is often essential for data analytic tools to capture, simultaneously, dynamic and spatial behavior. Here we leverage recent theoretical developments in computational algebra and topology to implement a 3-parameter extension to PH that provides a comprehensive fingerprint of spatiotemporal data sets. We develop a sparse representation of spatiotemporal persistence landscapes based on minimal presentations and Gröbner bases, and extend the framework to forest clouds to accommodate branching trajectories. We illustrate this fingerprint on a range of synthetic examples, showing that it distinguishes subtle temporal behaviors that remain invisible to static methods. We then show how the fingerprint can be used in a machine learning context, to infer parameters of simulated swarm data from an agent-based model, improving predictive performance compared to single-parameter PH. Finally, we demonstrate its utility on real-world data by capturing the emergence of a sphere-like void in cell-tracking data of C. elegans embryogenesis.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "This paper develops a nonparametric estimator of the generalized variance swap with maximal Sharpe ratio. A single convex contract function sets both the weights of the replicating option strip and the delta hedge in the forward, so that the data determine where variance exposure accrues. The investment problem is a projection of the unit payoff onto the closed convex cone of attainable swap payoffs. We estimate the contract function in a reproducing kernel Hilbert space and derive finite-sample bounds under temporal dependence. The estimated payoff and its Sharpe ratio are consistent, even if no contract function attains the optimum and convexity is imposed on a finite grid. In S&P 500 index options from 1997 to 2023, the gains accrue to the buyer of variance, and the monthly long contract earns an annualized out-of-sample Sharpe ratio of 0.81, against -0.41 for the VIX contract.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
-        "math.AT",
-        "math.AG",
-        "nlin.AO",
-        "q-bio.QM",
+        "stat.ML",
+        "cs.LG",
+        "econ.EM",
+        "q-fin.PR"
+      ],
+      "primaryCategory": "stat.ML",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33918v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33918v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33906",
+      "title": "Macroeconomics under Partially Identified Expectations",
+      "authors": [
+        "Carlos Chavez"
+      ],
+      "abstract": "This paper shows how to construct the identified set for a macroeconomic counterfactual when the distribution of expectations mechanisms is known but their assignment across households is not. Under a scalar responsiveness channel, the assignment reaches the equilibrium through the responsiveness among unconstrained households. Rearrangement bounds this statistic sharply. Because household composition responds to the assignment, the equilibrium restricts the admissible assignments through a fixed point. The image gives sharp bounds on the aggregate. I test it in a reference economy, where the identified set spans 25.93 percent of its midpoint, and 12.96 percent when no household type becomes constrained at more than twice the average rate. Average responsiveness by income or liquidity group does not narrow the set at any sample size, while a classification refining the economic state identifies the statistic. In euro area survey data, whether a precise spending contrast restricts the counterfactual depends on an unidentified measurement scale.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "econ.EM",
+        "econ.TH"
+      ],
+      "primaryCategory": "econ.EM",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33906v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33906v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33898",
+      "title": "Dynamic Manifold Learning",
+      "authors": [
+        "Ruoxu Tan",
+        "Huaqing Jin",
+        "Yiming Zang",
+        "Zhenhua Lin"
+      ],
+      "abstract": "In many applications, signals from numerous locations or channels are observed across time, frequency, or another domain, yet existing dimension reduction methods largely rely on linear structure. We introduce a novel dynamic manifold framework in which the unknown low-dimensional geometry underlying these observations varies smoothly over the functional domain. Our method combines integrated graph Laplacian energy with a fractional Sobolev smoothness penalty to obtain nonlinear functional representations. The resulting continuum operator is self-adjoint, positive semidefinite, and has a discrete spectrum. We also develop a normalized formulation and a Nyström-type out-of-sample extrapolation method, while basis expansions reduce estimation to matrix eigenvalue problems. We establish convergence rates in probability for empirical operator evaluations, eigenvalues, and eigenspaces, together with a matching rate for out-of-sample extrapolation. Simulations show that the method improves clustering over existing functional and manifold learning methods while remaining competitive in classification. Applied to magnetoencephalography data, the proposed method achieves the best clustering of individuals with Alzheimer's disease and cognitively normal controls among the methods considered, and reveals interpretable differences across frequency bands and brain regions.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME",
         "stat.ML"
       ],
-      "primaryCategory": "math.AT",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31211v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31211v1",
-      "doi": null
-    },
-    {
-      "id": "2612.31174",
-      "title": "H-likelihood Inference For the Latent Space Model",
-      "authors": [
-        "Lucas Prates",
-        "Catherine Matias",
-        "Florencia Leonardi"
-      ],
-      "abstract": "We study h-likelihood inference to jointly estimate parameters and latent variables for a class of generalizations of the latent space model when observing a random graph with covariates. The class accounts for different similarity functions in the latent space and distributions for the response. We discuss asymptotic results for the maximum h-likelihood estimators, establishing they hold for an analog of the random intercept model for graphs, and exploring their adequacy through simulation studies for other models from the class. We construct asymptotic confidence intervals and further show they can be efficiently computed when using the Euclidean norm as similarity measure in the latent space. Moreover, we propose a modification of the model that generates sparse graphs while preserving the log-odds ratio interpretation. An R package is available and comparisons are made with Latentnet on synthetic datasets. We apply our method to analyze real networks of different types and structures: a binary citation network and a tree species interaction network with discrete weighted edges.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME",
-        "math.ST",
-        "stat.CO"
-      ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31174v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31174v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33898v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33898v1",
       "doi": null
     },
     {
-      "id": "2612.31122",
-      "title": "External Knowledge Augmented Anomaly Detection",
+      "id": "2612.33892",
+      "title": "When Are Local Projection Weights Optimal?",
       "authors": [
-        "Ryan Berry",
-        "Haiping Xu",
-        "Donghui Yan"
+        "Guilherme Vianna"
       ],
-      "abstract": "Anomaly detection is an important problem in pattern classification and data mining. It is often an essential part of many business operations and mission-critical tasks. As the data scales in size and complexity, it is becoming increasingly challenging. Instead of attempting to learn about the underlying data distribution, we tackle the problem by examining the locality of data points. Our random projection forests based approach can efficiently learn about the local neighborhood of data points for anomaly detection. One aspect often missing in the literature is the use of external knowledge to help anomaly detection. For a long running system, those historically detected anomaly instances often become an important source of knowledge. Also it is possible to stitch additional features from external data or to generate additional features that reflect our meta knowledge in terms of probability ranges. Such different forms of knowledge leads to additional information that we can leverage to construct anomaly detection algorithms. Experiments show that these additional information substantially improves anomaly detection.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "In closing the discussion of their article on the measurement of dynamic causal effects in nonlinear models, Kolesár and Plagborg-Møller ask whether the average marginal effect identified by linear local projections is the easiest to estimate. I answer this question in the negative, giving a necessary and sufficient condition for local projection weights to minimize the semiparametric efficiency bound among convex averages induced by nondecreasing transformations of an observed shock. Applying this characterization to two classes of stationary processes, I show that local projection weights are generically suboptimal in both, even when the conditional mean of the outcome given the shock is linear and its conditional variance is constant. The intuition is that, while local projection weights depend only on the distribution of the shock, the relative precision with which these averages can be estimated also depends on what past observations reveal about the future outcome.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
-        "cs.LG",
-        "stat.ME"
+        "econ.EM",
+        "math.ST"
       ],
-      "primaryCategory": "cs.LG",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31122v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31122v1",
+      "primaryCategory": "econ.EM",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33892v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33892v1",
       "doi": null
     },
     {
-      "id": "2612.31013",
-      "title": "Profile likelihood-based sequential design with early stopping for measurement times in nonlinear differential equation models",
+      "id": "2612.33858",
+      "title": "Radiographic Material Reconstruction via Geometric Inference and Bayesian Uncertainty Quantification",
       "authors": [
-        "Julian Wäsche",
-        "Christiane Fuchs"
+        "Joy Mueller",
+        "Peter Lalor",
+        "Logan Somoza",
+        "Curtis Michels",
+        "Benjamin S. McDonald",
+        "Chengkun Huang",
+        "Andrew J. Gilbert",
+        "Khachik Sargsyan"
       ],
-      "abstract": "When investigating a dynamic process empirically, experimental design is essential to select meaningful measurement time points. This is particularly true if experimental data is costly to collect and thus sparse. Common experimental design approaches rely on Fisher information, which may, however, inadequately characterise parameter uncertainty in nonlinear models when only few observations are available. To address this limitation, we adapt two previously proposed design approaches based on profile likelihoods and validation profile likelihoods. The former selects measurement times based on the uncertainty of predicted trajectories, while the latter assesses how additional measurements affect parameter uncertainty. We embed these criteria in a design procedure which sequentially proposes new measurement times and constantly integrates new data into the decision base. To save resources, we implement a stopping rule that terminates the procedure when sufficient information has been obtained. In a simulation study based on a nonlinear logistic growth model, we evaluate the two novel experimental design approaches against a Fisher information-based D-optimal design and two heuristic time-selection strategies. We find that the profile likelihood-based approach is more effective than the comparators at reducing parameter uncertainty, while the validation profile likelihood-based approach and the D-optimal design are more successful in stopping early for efficacy. Our study provides a basis for choosing measurement times in resource-intensive experiments described by nonlinear ordinary differential equation models, where the priorities of improving parameter estimates and supporting an experimental decision may favour different designs.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Interrogating an opaque object with more than one radiographic beam makes it possible to identify the materials inside, not only their shape. This inversion is ill-posed, and the solution often does not carry quantification of uncertainties. We pose this inverse problem as Bayesian inference over a geometric description of the object rather than a dense per-pixel density field. The forward model is polychromatic and corrected for scatter and blur. Adaptive Markov chain Monte Carlo samples the posterior and helps the deterministic optimization find the optimum a blind multistart often misses. We apply the method to a stainless-steel and a polyethylene annulus, each imaged with two X-ray beams and one neutron beam. The study varies the detector resolution, the residual weighting and the beam combination. The Bayesian posterior distribution reveals several features of the problem that the deterministic optimization cannot. For the steel annulus, the data fixes its inner radius but not how air and polyethylene divide the space inside. Neither finer pixels nor more beams break this degeneracy, which follows the material layout and largely disappears for the polyethylene annulus. The neutron adds little to the steel radii but roughly halves the uncertainty on the polyethylene outer radius, while inflating both heights through an unmodeled pedestal. Credible intervals narrow with resolution while the model-data disagreement does not, so model error rather than data amount sets the floor, and further gains likely require a better forward model or improved modeling of model-error uncertainties rather than more measurements.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31013v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31013v1",
-      "doi": null
-    },
-    {
-      "id": "2612.31006",
-      "title": "When Should We Cluster Standard Errors in Repeated-Measures Survey Experiments? Finite-Population Inference and Moderator-Free Treatment-Effect Heterogeneity",
-      "authors": [
-        "Thomas S. Robinson"
-      ],
-      "abstract": "Researchers running repeated-measures survey experiments---conjoints, repeated vignettes, and multi-round factorials---routinely cluster standard errors by respondent. From a design-based perspective, however, whether to cluster depends on the target estimand rather than respondents' baseline idiosyncrasies. Under independent round randomization and no carryover, baseline within-individual correlations cancel using unclustered robust standard errors. Clustering therefore captures sampling uncertainty when generalizing to a broader population (PATE) but is unnecessary for the experimental sample (SATE). I introduce small-round variance estimators interpolating between sample and population targets, including a sharpened estimator improving on Neyman's finite-population bound. Because the clustered-minus-robust gap isolates cross-round covariance in individual treatment effects, rescaling that same gap also yields a fast, covariate-free heterogeneity test and estimator. Across simulations and 33 published political science experiments (61,475 respondents, 419 contrasts), shifting between population and sample targets flips only 2.9% of significance calls (0/80 at documented elite sampling shares). Yet 40.3% of contrasts across 26/33 studies exhibit detectable heterogeneity (typical spread 0.34 outcome SDs), of which linear covariate interactions explain a median of just 4.9% in-sample.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME",
-        "econ.EM"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.31006v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.31006v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30956",
-      "title": "Inference beyond Model Classes: Actuarial Workflows under the EU AI Act",
-      "authors": [
-        "Simon Hatzesberger",
-        "Maximilian Poretschkin",
-        "Anja B. Schmiedt"
-      ],
-      "abstract": "The EU AI Act's definition of an artificial intelligence (AI) system raises questions across sectors about the regulatory treatment of established statistical methods. Actuarial modelling provides a particularly instructive setting in which to examine these questions, given recent proposals to clarify the regulatory status of generalised linear models (GLMs) and generalised additive models in insurance. Building on a staged framework of inferential capabilities, we examine actuarial workflows that share a GLM as their final estimator but differ in how input transformations, model structures, and representations are obtained. Illustrations from motor and health insurance show that the same model class can result from workflows with different inference levels. Across these workflows, data serve different functions, ranging from parameter estimation to selection and structural or representational construction; neither the final estimator nor predictive performance alone reveals these differences. While the framework does not determine whether a system is legally classified as AI or high-risk AI, our findings suggest that workflow-based criteria could complement model-class distinctions in regulatory clarification.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "q-fin.RM",
+        "physics.ins-det",
+        "physics.data-an",
         "stat.AP"
       ],
-      "primaryCategory": "q-fin.RM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30956v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30956v1",
+      "primaryCategory": "physics.ins-det",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33858v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33858v1",
       "doi": null
     },
     {
-      "id": "2612.30930",
-      "title": "Which is better? An analytical comparison of Ridge and Lasso Regularization for simple model systems with Gaussian noise",
+      "id": "2612.33825",
+      "title": "Power and sample size for quantile regression with homoscedastic and location-scale errors",
       "authors": [
-        "Mirko Fischer",
-        "Andreas Heuer"
+        "Zhenxian Gong",
+        "Bingshu E. Chen"
       ],
-      "abstract": "In this paper, we present an analytical comparison of Ridge and Lasso regularization for simple linear regression models with one or two parameters. Explicit expressions for the expected mean squared test error (MSE) are derived and analyzed. Random effects arising from observation noise and the selection of training data are accounted for, enabling a systematic comparison of the two regularization methods. A systematic expansion in fluctuations of the training features allows us to investigate models with very small training sets. The framework enables the determination of optimal regularization parameters that minimize the expected test error and maximize the improvement compared to unregularized linear regression. The analytical predictions show good agreement with numerical simulations performed using scikit-learn. We find that Ridge regularization generally outperforms Lasso in the single-parameter setting. In contrast, already in the two-parameter case, the situation becomes more intricate: the relative performance of Ridge and Lasso depends strongly on the magnitudes of the true parameters relative to their noise-induced uncertainties. Specifically, Lasso is particularly advantageous when one parameter is small on this scale while the other is large. Ridge is generally preferable when both parameters are small or both are large. Finally, we show that the theoretical framework can be generalized to models with more fitting parameters within the quadratic-fluctuation approximation.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Quantile regression is increasingly used in medical research for skewed or heteroscedastic outcomes, but methods for planning the sample size of such studies are not widely available. We develop power and sample size formulas for tests of one or several quantile regression coefficients at a given quantile. Our methods cover independent and identically distributed errors and a location--scale model, in which covariate effects vary across quantiles. We give formulas for testing whether an effect differs between two quantiles, and a variance inflation factor for correlated confounders. The error density at the quantile of interest can be specified by a parametric distribution or estimated from pilot residuals. In 58 of 60 single-coefficient settings, the rank-score test, needing no density estimate, reached power 0.76 to 0.82 for a target of 0.80. The Wald test with sandwich standard errors needed up to about 40\\% more subjects for heavy-tailed errors in the upper tail. For the same slope, quantile regression at the median needs as few as half the subjects of least squares for heavy-tailed errors, but in the tails it can need up to six times as many. The methods are illustrated by planning a study of the breast cancer diagnostic interval, and are implemented in the R package power.ctepd.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
       "categories": [
         "stat.ME",
+        "stat.AP"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33825v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33825v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33796",
+      "title": "Communication-Efficient Robust Reduced-Rank Regression for Distributed Data",
+      "authors": [
+        "Zhaojun Hu",
+        "Yifan Gu",
+        "Jirong Deng"
+      ],
+      "abstract": "Large-scale multivariate data are often distributed across multiple machines and contaminated by outliers, which complicates efficient and interpretable modeling of shared low-rank structure. To address both challenges, we propose a Distributed Robust Reduced-Rank Regression (D4R) framework based on a refined surrogate loss. D4R separates local outlier correction from global low-rank estimation while reducing both computation and communication costs. Theoretically, we establish non-asymptotic error bounds showing that D4R reaches the target statistical rate after finite communication rounds. Simulations and real-data studies demonstrate the robustness and efficiency of our method.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33796v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33796v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33643",
+      "title": "Spatial Dirichlet-Multinomial Mixed Model for Compositional Count Data",
+      "authors": [
+        "Fekadu L. Bayisa",
+        "Zeny Feng",
+        "Ayesha Ali"
+      ],
+      "abstract": "The honeybee gut microbiome has been implicated in the decline of honeybee populations through its effect on their health, nutrition, and resilience. Recent studies seek to better understand how environmental factors impact the composition of gut microbial abundances, derived from their multivariate bacterial counts. Dirichlet-multinomial regression is widely used for modelling such overdispersed multivariate count data; however, when observations are sampled from different geographic regions, the model needs to account for any inherent spatial dependence among nearby observations. Here, we introduce a Spatial Dirichlet-Multinomial (SDM) mixed-effects model to analyze honeybee gut microbiome data observed across spatial locations, where random effects account for spatial dependence among samples. Unfortunately, the associated likelihood function is non-concave and complex, especially when a structured spatial precision matrix is used for the random effects, so finding the maximum likelihood estimates of parameters becomes challenging. We present a novel parameter estimation method that nests Integrated Nested Laplace Approximation (INLA) within a Minorization-Maximization (MM) framework. The MM algorithm constructs a sequence of concave surrogate functions for the non-concave objective to be maximized, while INLA efficiently optimizes each surrogate function. Through simulation, we show that our proposed method estimates parameters with lower bias and narrower confidence intervals compared to the standard Dirichlet-multinomial regression. Finally, we apply the SDM mixed-effects model to estimate taxon and land-cover associations from honeybee gut microbiome data, sampled from apiaries across North West England.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33643v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33643v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33545",
+      "title": "Model Selection and Regression Analysis for Zero-inflated and Zero-altered Data",
+      "authors": [
+        "Hani Aldirawi",
+        "Niloufar Dousti Mousavi",
+        "Jie Yang"
+      ],
+      "abstract": "Modeling sparse data is challenging due to excessive number of zeros and highly skewed distributions. We develop a general framework for zero-inflated and zero-altered (hurdle) regression models for sparse responses and their associations with covariates. We derive simplified expressions for the Fisher information matrices of these models and develop Fisher information-based confidence intervals and significance tests for variable selection. We evaluate the performance of the resulting confidence intervals through numerical comparisons with percentile bootstrap intervals for ZIP and ZINB regression models. Applications to healthcare and insurance claims data demonstrate the utility of the proposed framework. In particular, the zero-inflated beta-negative binomial model (ZIBNB) with flexible $r$ provides a better fit than the competing models considered.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33545v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33545v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33528",
+      "title": "Regularizing Improper Priors in Bayesian Inference via $K$-Fold Three-Stage Updating",
+      "authors": [
+        "Luai Al-Labadi",
+        "Ayman Alzaatreh"
+      ],
+      "abstract": "This paper introduces a three-stage Bayesian updating framework for refining Bayesian analyses that begin with improper priors. The dataset is partitioned into $K$ equally (or nearly equally) sized folds through three systematic steps: (1) deriving interim posteriors for each fold using the improper prior, (2) updating these posteriors with $K-2$ additional folds to construct final posterior distributions, and (3) validating model performance using the remaining fold through posterior predictive evaluation. The first stage produces a proper data-dependent training posterior, which makes subsequent evidence measures well-defined in settings where the original improper prior cannot be used directly. The contribution lies in combining this established training-posterior idea with a systematic $K$-fold updating and predictive-validation scheme for evidence assessment. The framework accommodates a broad class of likelihood models while addressing the challenges associated with improper priors. We investigate how the number of folds $K$ influences posterior stability using a theoretical variance approximation together with simulation evidence. The proposed methodology is illustrated through a Bayesian one-sample $t$-test for the normal mean, and its performance is further assessed through an empirical relative belief (RB) power study.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ME",
+        "stat.ML"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33528v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33528v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33525",
+      "title": "Fast Semi-Supervised Two-Sample Inference via Rank-Constrained Grid Convolution",
+      "authors": [
+        "Hengyao Xu",
+        "Tao Tan"
+      ],
+      "abstract": "Semi-supervised two-sample inference uses unlabelled covariate observations to improve estimation of population comparison probabilities. Computational cost grows rapidly with sample size because semiparametric single-index estimation involves all labelled pairs and perturbation inference requires repeated model fitting. We propose rank-constrained grid convolution with linked bandwidth (RCG-LB), which exploits the additive structure of subject scores and perturbation weights together with the ordering of observed responses. Subject-level Lagrange interpolation, rank-constrained convolution and adjoint scans allow the method to evaluate the discretised objective and its gradient without explicitly constructing the training pairs. We establish uniform approximation bounds, local optimisation stability and first-order equivalence to the exact linked-bandwidth estimator and its perturbation inference under suitable regularity conditions. Under a sufficient grid refinement scheme, this equivalence holds with an $O_p(n^{7/4}\\sqrt{\\log n})$ training cost per objective and gradient evaluation and $O_p(n)$ working storage. At 2,000 labelled subjects per group, the proposed method achieves 17.6-32.2-fold point-fitting speedups and approximately 88-90% peak memory savings over explicit pair-grid computation. Simulation studies and two applications assess numerical accuracy, speed and finite-sample inference.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ME",
+        "stat.CO",
+        "stat.ML"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33525v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33525v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33484",
+      "title": "Bayesian Change-Point Detection in Dynamic Gaussian Graphical Models via Joint Graph-Duration Modeling",
+      "authors": [
+        "Erdong Guo",
+        "Alexandros Beskos",
+        "Maria De Iorio"
+      ],
+      "abstract": "Detecting structural changes in evolving conditional dependence networks requires joint inference on change-point locations and graph structures, while accounting for uncertainty in all unobserved model components. We develop a tailored Markov chain Monte Carlo (MCMC) framework for Bayesian change-point inference in dynamic Gaussian graphical models (DGGMs). The method incorporates the graph and its integer-valued duration into a unified state that gives rise to a Feynman-Kac model, thus enabling their joint propagation within a particle system. To facilitate exploration of competing posterior configurations, we introduce tempered `mutation' moves that update both change points and graph structures or perturb graphs while preserving the segmentation, together with a Metropolis-Hastings mechanism for locally relocating change points without changing their number. Unlike approaches combining an outer reversible-jump MCMC scheme for change-point configurations with an inner particle filter for graph sequences, our framework integrates joint graph and change-point inference, with dedicated moves for exploring and refining segmentation states. Simulation studies across graph dimensions from $5$ to $20$ nodes demonstrate accurate identification of known change points and provide complementary diagnostics of posterior exploration and graph evolution. We apply the method to weekly log returns of nine U.S. industry portfolios from January $2019$ to December $2021$. The inferred change-point probabilities show strong support for transitions at certain time points, broadly agreeing with previous analyses, while configuration-level posterior summaries quantify uncertainty for alternative segmentations. These results illustrate the potential of the proposed framework for joint Bayesian inference on temporal segmentation and evolving dependence structures.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ME",
+        "stat.AP",
         "stat.CO"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30930v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30930v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33484v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33484v1",
       "doi": null
     },
     {
-      "id": "2612.30890",
-      "title": "A four-branch contrastive learning framework for metabolite identification from tandem mass spectra",
+      "id": "2612.33432",
+      "title": "Interpretable classifiers teach a small language model to predict context-dependent perturbation response",
       "authors": [
-        "Manuel Ruiz-Botella",
-        "Jordi Capellades",
-        "Roger Giné",
-        "Oscar Yanes",
-        "Marta Sales-Pardo",
-        "Roger Guimerà"
+        "Barbara Bodinier",
+        "Gaetan Dissez",
+        "Lucile Ter-Minassian",
+        "Denis Fouchard",
+        "Nitesh Kamlashankar Pandey",
+        "Roberta Codato",
+        "Almudena Espin-Perez"
       ],
-      "abstract": "Assigning chemical structures to metabolites measured by tandem mass spectrometry (MS/MS) is essential for drug discovery from natural samples, clinical biomarker identification, and the mapping of biochemical pathways. However, structure annotation remains difficult because a single molecular formula can correspond to hundreds of isomeric candidates, and fragmentation spectra provide only a partial view of the underlying molecule. Here we introduce QuadCoMS, a four-branch contrastive learning framework that aligns molecular and spectral representations within a shared 512-dimensional embedding space. Thanks to the joint alignment of four complementary representations and an inference-time asymmetric fusion mechanism, QuadCoMS outperforms prior retrieval methods on the standardized MassSpecGym formula-constrained benchmark, achieving Recall@1 of 25.9%, Recall@5 of 53.8%, and Recall@20 of 78.4% on the held-out test split. Furthermore, encoding spectra via a data-driven peak vocabulary rather than precursor-dependent subformulae eliminates the need for prior chemical formula annotations. Systematic analysis of the 512-dimensional latent space demonstrates that the cross-modal modality gap is a structured geometric displacement that collapses under deterministic Procrustes alignment. To illustrate the potential of the model, we show that QuadCoMS reliably recovers the correct isomer among up to 256 formula-matched candidates and outline how its continuous spectral embeddings provide a direct conditioning signal for de novo generative molecular graph models beyond fixed-database retrieval.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Predicting from baseline transcriptomics which cancer models are sensitive to a perturbation underpins drug discovery. Perturbation-specific classifiers require screening data per perturbation and provide no biological rationale. Large language models (LLMs) perform at chance, preventing their direct use as teachers for post-training. Here, we curate a question-answer benchmark of 26,624 context-dependent responses, spanning 111 perturbations across 1,385 cancer cell lines and organoids, and combine machine learning with LLM post-training. Mechanism reports with predictive genes from regularized regressions serve as privileged information for the teacher. We introduce relative accuracy with cited genes, quantifying the predictive signal recovered and rewarding it during reinforcement learning. Post-training a 4-billion-parameter model raises balanced accuracy from 51% to 67% and relative accuracy from 60% to 86%, approaching perturbation-specific classifiers and outperforming larger commercial models. While accuracy on unseen perturbations remains modest, cited genes are predictive and scaling trends suggest potential for better generalisation.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "cs.LG",
         "cs.AI",
         "q-bio.QM"
       ],
       "primaryCategory": "cs.LG",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30890v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30890v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33432v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33432v1",
       "doi": null
     },
     {
-      "id": "2612.30842",
-      "title": "Self-inhibiting Bernoulli trials: when does dependence increase information?",
+      "id": "2612.33408",
+      "title": "PS-OBD: Defining Model-free Optimal Biological Dose via Principal Stratification - A Causal, Joint Inference with Bayesian Uncertainty Quantification",
       "authors": [
-        "Lars Sickert Karam",
-        "Rui M. Castro",
-        "Fengnan Gao"
+        "Biraj Subhra Guha"
       ],
-      "abstract": "Independent trials are conventionally regarded as being maximally informative. We study a simple model in which this fails: Bernoulli trials in which each outcome inhibits the same outcome in later trials, multiplying its odds by a fixed $γ\\in (0,1]$, where $γ= 1$ corresponds to independence. For known $γ$, the maximum likelihood estimator of the success probability $p$ is consistent, asymptotically normal and efficient. For any $p \\neq 1/2$, its asymptotic variance is less than under independence for weak inhibition, i.e. once $γ<1$ exceeds an explicit threshold, a phenomenon we call superinformation. The asymptotic variance decreases further as $γ\\uparrow 1$, appearing paradoxical since $γ=1$ is the independent case. The explanation for this lies in a delicate trade-off. A trial is most informative about its log-odds when it is a fair coin toss, so independent trials pay a penalty for the distance of $p$ from $1/2$. Inhibition removes this penalty by centring the conditional success probabilities at $1/2$, at the price of fluctuations. Superinformation occurs precisely when the stationary variance of these fluctuations is less than the removed penalty.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "math.ST",
-        "stat.AP"
-      ],
-      "primaryCategory": "math.ST",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30842v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30842v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30728",
-      "title": "Building AI Agents for Nonstationary Environments in Finance and Beyond",
-      "authors": [
-        "Irene Aldridge"
-      ],
-      "abstract": "Many systems that learn to make a sequence of decisions by trial and error are built on the assumption that the world they act in does not change over time. Real data, such as stock market prices, routinely break this assumption. A common view is that a learner facing a changing world should update its beliefs as quickly as possible. We show that this view is incomplete: the right choice depends on whether the changes alter which decision is best, or only how good each decision is. We study this question in two settings. In a small simulated maze where the amount of randomness drifts over time but the best route never changes, cautious learners that average over long histories make the fewest costly mistakes, while fast-adapting learners make the most. In about eight and a half years of daily prices of a widely traded fund that follows five hundred large American companies, where the best decision does appear to change over time, the cautious learners lose money and only the learners that keep adapting earn a positive return. One of these adaptive learners is a new method we propose. It summarizes the recent behavior of the environment with a compact matrix factorization, keeps that summary consistent from one day to the next so that it does not jump around, and adds a measure of how much the recent behavior departs from the summary. In the fund application, it gained about twenty-two percent and had the smallest peak-to-trough loss of all strategies tested, although simply buying and holding the fund earned more. The results suggest a simple question practitioners can ask before choosing a learning method: does the change in my data reverse which action is best?",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "econ.EM",
-        "cs.GT",
-        "eess.SY",
-        "q-fin.PM"
-      ],
-      "primaryCategory": "econ.EM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30728v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30728v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30722",
-      "title": "Structure-revealing sample-assisted curve recovery",
-      "authors": [
-        "Veronika Šmajserová",
-        "Jitka Machalová",
-        "Alessandra Menafoglio",
-        "David Kraus"
-      ],
-      "abstract": "Partially observed functional data arise when smooth trajectories contain large gaps due to sensor failures, irregular sampling, or invalid recording periods. Recovering these regions while preserving a smooth and interpretable functional representation remains challenging. We propose a two-stage sample-assisted reconstruction framework combining ridge reconstruction with spline-based smoothing. Missing regions are first predicted by ridge reconstruction using the mean and covariance structure estimated from the whole functional sample. Completed trajectories are then represented by weighted spline models incorporating reconstruction uncertainty through trajectory-specific reliability weights. The framework includes standard, periodic, and trend-seasonality mixed-effects smooth models and allows non-negativity constraints. We also investigate common spline basis construction and compare equally spaced and quantile-based knots. The methodology is evaluated in a simulation study involving four functional structures under equidistant and non-equidistant observation grids. Variants incorporating preliminary ridge reconstruction attain the lowest median reconstruction error in seven of eight dataset-by-grid comparisons, with the largest gains when missing structures are difficult to infer from individual observed trajectories. Quantile-based knot placement provides no systematic advantage over equally spaced knots. The method is further illustrated on accelerometry data with natural gaps. Non-negative periodic mixed-effects smoothing provides the lowest and most stable reconstruction errors, while preliminary ridge reconstruction offers little additional improvement. Overall, combining sample-level information with structure-adapted spline smoothing and reconstruction uncertainty can improve the recovery of partially observed functional trajectories.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Dose-optimization trials randomize patients to several doses. Existing methods select a dose from arm-level summaries and seldom say how sure the selection is, or whether one dose suits all patients. We define the optimal biological dose (OBD) as a model-free functional of potential outcomes, built from an elicited utility, clinical acceptability limits and an indifference margin and extend it to principal strata defined via exposure and toxicity. A joint causal model for exposure, toxicity and response with a latent Gaussian patient type estimates them, and the dose decision is written with principal causal effects. Uncertainty is reported as posterior probabilities of near-optimality, expected regret and flat-dose loss. In simulations with 30 or 40 patients per dose the method chose no dose when none was acceptable, selected a near-optimal dose in 94-98% of trials when two doses were near-optimal and judged a flat dose inadequate in 78-91% when the phenotype mattered, against 3-4% when it did not. With wide exposure variability it selected the OBD in 78-83%, against 34-71% for the published arm-level method U-MET-m. Dose decisions were unchanged under two forms of model misspecification.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30722v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30722v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33408v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33408v1",
       "doi": null
     },
     {
-      "id": "2612.30677",
-      "title": "Parameter estimation for multi-species interacting diffusions",
+      "id": "2612.33341",
+      "title": "Conformal Inference of a Cell Population with Data-Derived Labels",
       "authors": [
-        "Louis Sharrock",
-        "Nikolas Kantas",
-        "Grigorios A. Pavliotis"
+        "Justine Leclerc",
+        "Christof Seiler"
       ],
-      "abstract": "We study online parameter estimation for multi-species systems of interacting diffusions based on continuous observation of a small number of particles. We start by formulating the problem as the recursive minimisation of a suitably chosen mean-field objective, which is minimised at the true parameter. We then target this objective using a continuous-time stochastic-gradient scheme, which combines the observed trajectories with two independently driven systems of virtual particles. For finite populations, this estimator targets a finite-population analogue of the mean-field objective and generally does not converge to the true parameter. Nonetheless, based on novel uniform-in-time propagation-of-chaos results for the virtual particle systems and their first two parameter derivatives, we show that the distance between the finite-population minimiser and the true parameter can be systematically controlled. We then prove almost sure convergence to the set of constrained stationary points of the finite-population objective and, under additional assumptions, asymptotic normality of the time-averaged estimate, with a covariance which can be consistently estimated using trajectories. Finally, we study which parameters can be identified from observations of only certain species. Our methodology is illustrated in several numerical examples, including a firing-rate model of excitatory and inhibitory neurons and a predator-prey swarm.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME",
-        "math.PR",
-        "math.ST"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30677v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30677v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30593",
-      "title": "Risk Forecasting of Aortic Growth Using Conditional Normalising Flows: A UK Biobank Study",
-      "authors": [
-        "Ji-Eun Byun",
-        "Andrew McBride",
-        "Mark Danton",
-        "Ankush Aggarwal"
-      ],
-      "abstract": "Aortic growth is an important clinical criteria for the diagnosis and management of aortic diseases. However, its risk assessment currently relies on linear nomograms that assume Gaussian residuals with constant variance, limiting their ability to capture nonlinear covariate dependencies or provide flexible, threshold-free probabilistic forecasts. This study explores a personalised probabilistic framework for forecasting descending aortic diameter growth two years ahead from cardiovascular magnetic resonance imaging data in the UK Biobank. Five conditional normalising flow architectures-rational-quadratic neural spline flow, masked autoregressive flow, neural autoregressive flow, block neural autoregressive flow, and continuous normalising flow-are systematically compared against a linear regression baseline using conditional log-likelihood, continuous ranked probability score, and probability integral transform calibration, with Bayesian hyperparameter optimisation. Among the models evaluated, the continuous normalising flow achieves the most consistent performance across both male and female cohorts. From the learned conditional densities, exceedance probabilities are derived for a growth threshold, i.e., the probability that two-year diameter growth exceeds a given value. Population-level analysis of the predicted risks indicates that individuals with large aorta area and low distensibility constitute the highest-risk cohort. However, at the individual level the models do not fully separate the exceeded and non-exceeded cohorts. This suggests that the available covariates-age, body surface area, aortic distensibility, and aortic area-are insufficient to fully discriminate rapid-growth samples, motivating future work on enriched feature sets and hybrid data-driven and biomechanical approaches for which normalising flows provide a more capable foundation than conventional nomograms.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Identifying cells that share a biological state or cell type of interest underlies many questions in biomedicine, such as finding cell populations with differential expression between conditions or distinguishing malignant from non-malignant tumor cells. These target cell groups are estimated from finite samples, so their composition is sensitive to sampling variability. We consider settings where an inductive clustering procedure assigns each new cell a binary label indicating membership in the target cell group, and we quantify the uncertainty of these assignments with two conformal procedures: prediction sets and selection with false discovery rate control. Since true membership is not observable, we treat the clustering labels as noisy versions of the true labels, with a symmetric flip probability that depends on the covariates. Under this model and suitable assumptions, conformal prediction sets retain coverage of the true labels at the target level, and conformal selection satisfies finite-sample and asymptotic bounds on the false discovery rate that depend on the noise level. Semi-synthetic simulations support these results and show that label noise reduces the number of singleton prediction sets and the power of conformal selection. Finally, we apply both procedures to differential expression neighborhoods in a glioblastoma dataset.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.AP"
       ],
       "primaryCategory": "stat.AP",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30593v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30593v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33341v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33341v1",
       "doi": null
     },
     {
-      "id": "2612.30557",
-      "title": "Decision making in cancer treatment: from optimal control to reinforcement learning",
+      "id": "2612.33315",
+      "title": "Latent Position Models of Gene Coregulation Networks",
       "authors": [
-        "Antonio Celani",
-        "Alberto Puliafito"
+        "Thomas E. Bartlett"
       ],
-      "abstract": "The management of a cancer patient requires a sequence of decisions: which drugs to prescribe, at what dose, in what combination, and when to treat, withhold or monitor. These choices are made under uncertainty and unfold over timelines of months to years, with objectives that range from eradication to containment and surveillance. Such sequential decision problems under uncertainty over extended horizons, in which each decision shapes the options available at the next, are the subject of decision-making theory. This review describes how that theory, from optimal control to model-free reinforcement learning, applies to the scheduling of cancer treatment. We organise the subject along two axes: how much the decision-maker knows about the dynamics of the system and how well they can measure its state. The case of known deterministic dynamics with a perfectly observed state is the object of classical optimal control theory. There, the Pontryagin principle and the Hamilton-Jacobi-Bellman equation provide the theoretical and computational tools to derive optimal controls. These methods extend to stochastic processes, which are the adequate description of small cell populations. The assumption of perfect observability is very strong and almost always unrealistic. Relaxing it leads to problems where the state of the system is hidden and only partially observable, or where some model parameters are unknown. This is the domain of partially observable Markov decision processes, which combine model-based inference with control theory. Finally, we consider the widespread and most difficult case where the model is not known or not trusted and reinforcement learning provides the tools to solve the optimisation problem using data. Each step is developed from first principles for a physics readership and then applied to minimal models of biologically and clinically relevant decision processes.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "q-bio.QM"
-      ],
-      "primaryCategory": "q-bio.QM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30557v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30557v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30555",
-      "title": "Bias-Corrected Estimation and Inference in Dynamic Panel Threshold Models",
-      "authors": [
-        "Yiannis Karavias",
-        "Vasilis Sarafidis"
-      ],
-      "abstract": "This paper investigates the incidental parameter problem in dynamic panel threshold models. We derive the exact fixed-T inconsistency of the within estimator in a threshold autoregression, generalising the seminal result of Nickell (1981). We show that the bias depends on regime probabilities and the second moment of the individual effects, and that it attenuates the estimated difference in persistence across regimes. For models with strictly exogenous regressors, we develop a corrected within estimator based on an exact adjustment to the estimating equations. When the threshold is unknown, the Nickell bias may additionally distort the criterion used to locate the threshold. We propose a corrected least squares criterion and establish its asymptotic properties, allowing for serially dependent and trending threshold variables. We further develop confidence sets for the threshold and a bootstrap test for threshold effects. Monte Carlo experiments demonstrate the favourable finite-sample performance of the proposed methods, particularly relative to the half-panel jackknife in short panels.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "econ.EM"
-      ],
-      "primaryCategory": "econ.EM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30555v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30555v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30460",
-      "title": "P-RAPTT: A Correction to RAPTT via Permutation Calibration",
-      "authors": [
-        "Radhendushka Srivastava"
-      ],
-      "abstract": "We revisit the RAndom Projection $T^2$-Test (RAPTT) proposed by Srivastava et al. (2016). By means of a counterexample with projected dimension $k=1$, we show that, for fixed sample sizes and dimensions, the null distribution of the RAPTT statistic can depend on the common population covariance matrix for every finite number $m\\geq2$ of projections and in the limit as $m\\to\\infty$. We propose a permutation calibration of the RAPTT statistic, referred to as P-RAPTT. Under the Gaussian two-sample model, P-RAPTT has finite-sample level control. Further, for projected dimension $k\\geq2$, the permutation rank has an exact discrete uniform distribution under the null hypothesis, yielding exact size at attainable significance levels. For a fixed number of projections, we establish consistency under the projected-signal condition used in RAPTT, provided that rejection is attainable at the prescribed significance level. We also develop a QR-based algorithm for computing P-RAPTT. A simulation study illustrates the finite-sample calibration of P-RAPTT and the effect of the correction on the empirical size and power of RAPTT.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "We propose a mathematical-biological model of gene coregulation, with a nonparametric Bayesian procedure to fit this model. We fit this gene coregulation model to a large meta-study consisting of around $200000$ single-cell samples from individuals at risk of breast cancer, and from the general population. We then propose a latent position model of the gene coregulation network, and we interpret our inferences from data, by utilising recent advances in stochastic networks modelling.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME",
-        "math.ST"
+        "stat.AP"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30460v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30460v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33315v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33315v1",
       "doi": null
     },
     {
-      "id": "2612.30289",
-      "title": "Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes",
+      "id": "2612.33196",
+      "title": "Integrity Monitoring for GNSS Precise Positioning with Ambiguity Resolution",
       "authors": [
-        "Torben Martinussen",
-        "Pawel Morzywolek",
-        "Stijn Vansteelandt"
+        "Shizhuang Wang",
+        "Yuhang Gong",
+        "Jiaju Wang",
+        "Xingqun Zhan"
       ],
-      "abstract": "Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over the study period. We integrate squared treatment contrasts over time to prevent cancellation. The tests are constructed by inserting cross-fitted one-step estimators of the relevant treatment-effect contrasts into this integrated quadratic criterion, thereby naturally accommodating flexible machine-learning estimators of the nuisance functions. Under either null hypothesis, the relevant treatment-effect contrast vanishes, resulting in degenerate first-order asymptotics for the corresponding quadratic statistic. This can be accommodated for the marginal hypothesis, which admits a direct test, but requires regularization for the conditional hypothesis, which we achieve through a reproducing kernel Hilbert space embedding. We exploit its second-order structure to identify the relevant degenerate kernel and characterize the limiting null distribution at the $n$-rate. This leads to practically implementable multiplier procedures for obtaining critical values. Simulations show that the resulting procedures maintain the nominal type I error and have competitive or superior power across a wide range of alternatives.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Carrier-phase integer ambiguity resolution is crucial for achieving rapid and precise positioning with global navigation satellite systems (GNSS). However, GNSS precise positioning with ambiguity resolution may produce hazardously large position errors due to measurement faults and incorrect ambiguity fixes. To ensure navigation integrity for safety-critical applications such as advanced air mobility and autonomous driving, we propose the first integrity monitoring approach for GNSS precise positioning that rigorously protects against both threats simultaneously. Two challenges that were not addressed in prior studies are identified: (a) the probability density of measurement faults is unknown, and (b) the occurrence of measurement faults affects the probability of incorrect ambiguity fixing. In response, the proposed approach introduces a dual-layer multiple hypothesis solution separation (DL-MHSS) scheme, where the first-layer hypotheses are associated with measurement faults and the second-layer hypotheses correspond to incorrect-fix events of each fault-tolerant solution. Ambiguities are fixed using integer bootstrapping, so that the probabilities of the second-layer events are available in closed form. This scheme enables fault detection based on solution separation and a rigorous evaluation of protection levels, which requires neither the distribution of measurement faults nor the assumption on the probability of incorrect-fix events. Also, partial ambiguity resolution is considered to improve the integrity performance. Illustrative examples demonstrate the effectiveness of the proposed approach and show that enabling ambiguity resolution benefits navigation accuracy and integrity performance.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "cs.RO",
+        "stat.AP"
+      ],
+      "primaryCategory": "cs.RO",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33196v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33196v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33130",
+      "title": "A DNA biomechanics-based Raman platform tracks the dynamics of macrophage activation",
+      "authors": [
+        "Valentina Mussi",
+        "Claudio Durastanti",
+        "Annalisa Convertino",
+        "Mario Ledda",
+        "Giulia Gramigna",
+        "Antonella Lisi"
+      ],
+      "abstract": "Macrophages are versatile innate immune cells that polarize into two main categories, pro-inflammatory M1 (fighting pathogens and tumors) or tissue-regenerating M2 phenotypes depending on environmental signals. Here, we used an optical sensing platform based on a mat of disordered metal coated silicon nanowires for the rapid and label-free vibrational analysis and classification of genomic DNA from different macrophage phenotypes. By combining simple drop-casting with fast Raman mapping and supervised multivariate statistical analysis, we exploit unique nanostructure-biomolecule interactions to probe structural, mechanical and conformational DNA properties that are expected to reflect upstream epigenetic modifications. Furthermore, tracking the temporal dynamics of M0-to-M1 polarization during chemical activation, we monitor cell population evolution and identify a candidate turning point at about 15 hours. This approach shifts the focus from pure biochemical characterization to biomechanical observation, opening new perspectives for studying other biomolecules, such as proteins, whose conformation and aggregation are central to biological function and neurodegenerative diseases.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.AP",
+        "stat.CO"
+      ],
+      "primaryCategory": "stat.AP",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33130v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33130v1",
+      "doi": null
+    },
+    {
+      "id": "2612.33128",
+      "title": "Conditional Quantile Treatment Effects: Feasible Model Averaging under Model Uncertainty",
+      "authors": [
+        "Wei Zhao",
+        "Hui Gong",
+        "Jun Liao",
+        "Alan T. K. Wan"
+      ],
+      "abstract": "Targeting interventions requires understanding how treatment effects vary across the outcome distribution, but estimates of conditional quantile treatment effects (CQTEs) can be unstable under model uncertainty. We propose a data-driven model averaging framework for robust CQTE estimation. To address the infeasible optimal averaging criterion based on unobserved counterfactual outcomes, we construct a feasible proxy and choose averaging weights by cross-validation under quantile loss. We show that the procedure is asymptotically optimal when all candidate models are misspecified and consistent for the true CQTE when the candidate set contains correctly specified models. Simulations demonstrate improved performance relative to model selection and existing averaging methods. In an application to the Job Corps program, the method reveals substantial heterogeneity in earnings gains across quantiles and participant characteristics, leading to more robust targeting insights. The framework provides a practical way to incorporate model uncertainty into distributional causal analysis and support more robust policy and management decisions.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30289v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30289v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33128v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33128v1",
       "doi": null
     },
     {
-      "id": "2612.30286",
-      "title": "How Informative Are Distribution-Based Decentralization Metrics? Certificates under Capping and Attribution Uncertainty",
+      "id": "2612.33092",
+      "title": "The Dividing-the-Pie Order",
       "authors": [
-        "Sebastian Müller"
+        "Mark Whitmeyer",
+        "Zibo Zhao"
       ],
-      "abstract": "Blockchain decentralization is often assessed from the distribution of tokens or stake across addresses or validators. We call these recorded identifiers \\emph{labels} and the entities controlling their resources \\emph{controllers}. The records may omit small holdings, different labels may share a controller, and a single label may hold resources for multiple controllers. Which conclusions about decentralization remain valid despite these uncertainties? We report a \\emph{certificate}: an interval containing all metric values compatible with the observations and natural models on the controllers. Our bounds combine uncertainty from observing only the largest holdings (\\emph{capping}) with uncertainty about their controllers (\\emph{attribution}). \\emph{Merge} models labels with a common controller by combining their holdings. \\emph{Shift} also permits partial reassignment; both models bound the fraction of resource reassigned. We derive sharp intervals and conservative bounds for distribution-based decentralization metrics and illustrate their sensitivity to the assumptions about omitted holdings and controller attribution. For power-sum metrics, including the Herfindahl--Hirschman index, uncertainty due to capping vanishes as the omitted mass decreases, while Gini and Shannon entropy can retain wide intervals even with a small omitted mass. We illustrate the framework with Bitcoin and Ethereum data and revisit comparisons based on published blockchain measurements. These examples show how assumptions about omitted holdings and controller attribution determine which decentralization conclusions the data support.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "We introduce a new stochastic order, which characterizes universal improvements in problems in which a principal distributes rewards from a common pool. For moral hazard in teams, the order ranks monitoring structures; for allocation or procurement with verification, exogenous information structures about agents' types; and for production with a common resource, vectors of (expected) returns. This ``dividing-the-pie'' order is strictly weaker than the lower orthant order and the increasing convex order, and, for fixed equal marginals, is strictly weaker than the reversed supermodular or concordance orders.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
-        "cs.CR",
-        "econ.EM",
-        "stat.ME"
+        "econ.TH",
+        "econ.EM"
       ],
-      "primaryCategory": "cs.CR",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30286v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30286v1",
+      "primaryCategory": "econ.TH",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33092v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33092v1",
       "doi": null
     },
     {
-      "id": "2612.30231",
-      "title": "Parent--child orientation from phased haplotypes",
+      "id": "2612.33083",
+      "title": "Factor-based Tensor Sequence Change Point Detection",
       "authors": [
-        "Sunmin Oh",
-        "Donghyeon Lee",
-        "Choongwon Jeong",
-        "Hyoungmin Moon",
-        "Sara Jang",
-        "Gunwoong Park"
+        "Bing-Yi Jing",
+        "Xinbing Kong",
+        "Ya Wang",
+        "Qing Yang"
       ],
-      "abstract": "We develop a statistical framework for parent--child orientation from phased haplotypes, without external information such as age or pedigree. Our approach exploits a transmission asymmetry in which recombination switches the inherited sequence between parental haplotypes while remaining on one child haplotype. The transmission-asymmetry hidden Markov model (TA-HMM) compares the two directions by exchanging the parental and child switch probabilities between the two individuals, holding local matching evidence fixed and summing over latent sharing paths. We quantify transmission asymmetry with a blockwise true-haplotype score and characterize when it identifies the parent. An exact boundary representation connects this score to the TA-HMM log-likelihood ratio through shared boundary weights. For any admissible parametrization, we bound the probability of a wrong sign under explicit conditions. The bound allows the match distribution induced by phasing to differ from that specified by the TA-HMM and requires no exact path recovery. If the expected score has the correct sign, the error bound for the averaged score decays exponentially with the number of independent runs. On the 1240K input, TA-HMM achieved 99--100% accuracy across block partitions for 100 parent--child pairs from the 1000 Genomes Project with about 134,000 reference individuals, compared with 59% for a phased identity-by-descent (IBD) score. With about 3,000 reference individuals, averaging scores over ten phasing runs improved TA-HMM accuracy, yielding 63--69% accuracy compared with 48% for phased IBD.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "With the increasing amount of tensor sequence data in the Big Data Era, tensor factor models have garnered significant attention as a powerful tool for high-dimensional tensor data analysis. However, existing studies often overlook the time variation in loading matrices over long time spans, thereby limiting their applicability to real-world datasets. To address this issue, we propose a novel method called Factor-based Tensor Sequence Change Point Detection (F-TSCPD). F-TSCPD reformulates structural changes in the loading matrices of the tensor factor model as changes in the covariance structure of the pseudo tensor factors. It enables the detection of multiple changepoints and accommodates structural breaks in both the factor loadings and the number of latent factors. Furthermore, we establish the consistency of the estimated number and locations of changepoints under general conditions, providing a sharper upper bound on the mis-localization error of the changepoints. Numerical studies demonstrate that F-TSCPD significantly improves the estimation accuracy of changepoints. Empirical analyses further show that F-TSCPD successfully reveals the underlying changes in real-world trading and portfolio data that align well with economic recession periods.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30231v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30231v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33083v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33083v1",
       "doi": null
     },
     {
-      "id": "2612.30165",
-      "title": "Forecasting healthcare utilization by integrating wastewater and hospitalization surveillance data",
+      "id": "2612.33035",
+      "title": "Sharp tail bounds for adapted sums in terms of their compensators",
       "authors": [
-        "Christian O. Bernal Zelaya",
-        "Athanasios G. Bakis",
-        "Isaac H. Goldstein",
-        "Lauren A. White",
-        "Héctor M. Sánchez",
-        "Mugdha Thakur",
-        "Tomás M. León",
-        "Volodymyr M. Minin"
+        "Jose Storopoli"
       ],
-      "abstract": "Forecasting the number of hospitalizations caused by respiratory virus infections is important for managing limited healthcare resources during transmission surges of pathogens such as influenza virus, respiratory syncytial virus, and SARS-CoV-2. Various statistical methods have been used for this task: time series models, machine learning methods, and Bayesian semi-mechanistic models. These methods usually use clinical testing data that is prone to sampling biases and hard-to-estimate changes in the reporting rates. Wastewater pathogen surveillance offers a complementary, albeit noisier, assessment of pathogen transmission dynamics. However, this data source has not been extensively tested in the context of Bayesian semi-mechanistic forecasting. In this work, we develop a Bayesian semi-mechanistic model that integrates wastewater surveillance and hospitalization data to produce probabilistic forecasts of hospital demand. As a bonus, the model also infers the effective reproduction number ($R_{eff}(t)$). The methods we develop employ both compartmental-based processes to describe latent transmission dynamics and Bayesian nonparametrics to infer time-varying quantities: $R_{eff}(t)$ and hospitalization probability. We validate the $R_{eff}(t)$ inference using a simulation study. We apply our model to both incidence and prevalence COVID-19 hospitalization data from three representative California counties, retrospectively compare performance of our new forecasting method against the state-of-the-art, and show that our new method is competitive with the state-of-the-art approaches and improves ensemble forecasts in many cases.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Let $S_t$ be a sum of adapted observations in $[0, 1]$ with predictable compensator $A_t$. We determine the suprema of $PP(S_n <= m, A_n >= a)$ and $PP(S_n >= m, A_n <= a)$ over all filtrations, horizons and predictable conditional means, at real cutoffs. Both strictly improve Freedman's 1973 exponential bounds at positive unequal thresholds. For indicators and count-dependent thresholds, the largest probability of crossing is a boundary-crossing probability for a unit-rate Poisson process, with a loss of order $\\frac{1}{n}$ at horizon $n$. Constant thresholds yield critical generalized Poisson and generalized negative binomial laws, and identical marginal probabilities preserve the limiting lower tail. The upper tail is the sequential allocation problem of Derman, Lieberman and Ross (1974). We prove that the limiting form of their conjectured policy is optimal over unbounded horizons and that the policy is optimal at a fixed horizon for small budgets, and we show that it is not optimal in general. We also give simultaneous confidence limits, show that the coverage of the one-sided binomial limit can approach zero under feedback, and solve the lower-tail problem at cutoff one under a cap on each conditional probability.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
+        "math.PR",
         "stat.ME"
       ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30165v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30165v1",
+      "primaryCategory": "math.PR",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33035v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.33035v1",
       "doi": null
     },
     {
-      "id": "2612.30119",
-      "title": "Personalized Federated Diffusion for Client-Specific Distribution Estimation",
+      "id": "2612.32956",
+      "title": "Sequential inference for Riemannian optimization via stochastic gradient descent",
       "authors": [
-        "Shuyuan Wu",
-        "Jian Huang"
+        "Xiaotian Chang",
+        "Qirui Hu",
+        "Cyrus Mostajeran"
       ],
-      "abstract": "Federated training allows clients to fit a shared diffusion model while keeping raw data local. However, such a model targets the pooled population distribution, which is inadequate for client-specific generation when client distributions differ. To address this, we study personalized federated diffusion, which formulates client-specific distribution estimation as a conditional diffusion problem using location identity as a pseudo label. A sample-weighted denoising criterion jointly trains a shared backbone and local embeddings. We establish a client-specific oracle inequality that separates target compatibility, pooled estimation, local adaptation and optimization errors, accounting for joint fitting on the same data. For a structured nonparametric model with an unknown shared density, we derive a score bound whose shared term uses the total sample size and whose private term uses the local sample size. Comparison with local-only fitting identifies conditions under which joint training attains a faster rate for each client's total error despite persistent client differences. Under reverse-process assumptions, score bounds yield total variation guarantees with separate initialization, early stopping and sampler errors. Unconditional simulations show lower average discrepancies than local-only diffusion in almost all comparisons. An electrocardiogram study shows lower maximum mean discrepancy and sliced Wasserstein distance in feature space at all five clients.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "We construct confidence sequences that cover the minimizer simultaneously at all iterations in Riemannian stochastic gradient descent. With a known directional sub-Gaussian bound, we track the squared error of the last iterate. At unknown scale, a bound on the conditional fourth-moment ratio lets us choose between the last iterate and its intrinsic Polyak-Ruppert average at stopping. On continuing trajectories, the radius at the last iterate is $O\\left(\\sqrt{\\log\\log N/N}\\right)$ for harmonic steps and $O\\left(N^{-γ/2}\\sqrt{\\log N}\\right)$ for steps proportional to $i^{-γ}$, $1/2<γ<1$. For a known noise bound, both leading constants are sharp at the last iterate. With a Lipschitz bound on the Hessian, the radius at the average retains the harmonic rate under both schedules. Symmetric-pair regression (SPR) uses paired gradients to refine a lower bound on the objective Hessian. If the bound is conservative, SPR can reduce the radius. We also show how the radius depends on sectional curvature and holonomy. In regression experiments, our method yielded smaller mean radii at the last iterate than either finite-sample benchmark \\cite{aolaritei2026,bonnerjee2026}. In a walking study, we use the confidence balls to compare acceleration variances across directions.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ML",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32956v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32956v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32890",
+      "title": "Post-Deployment Causal Monitoring of Healthcare AI",
+      "authors": [
+        "Xu Shi",
+        "Jean Feng",
+        "Fan Xia",
+        "Augusto Garcia-Agundez",
+        "Chixiang Chen",
+        "Chuan Hong",
+        "Qi Long",
+        "Eric Tchetgen Tchetgen",
+        "Greta Branford"
+      ],
+      "abstract": "Artificial intelligence (AI) is transforming healthcare, yet evaluating its safety and effectiveness after deployment remains challenging. When outcomes change, a critical question is whether these changes are attributable to AI itself or to the populations, clinicians, and environments in which it operates. This causal question presents three challenges. First, AI tools are rolled out gradually across clinicians, leaving no suitable untreated controls. Second, AI use is rarely binary: clinicians vary substantially in their intensity of use. Third, latent clinician-specific time trends may influence both AI use and outcomes, introducing unmeasured confounding that undermines conventional methods. We introduce a proximal causal inference framework for post-deployment AI monitoring. For each clinician who adopts AI, we construct a synthetic control to estimate what their outcome would have been without AI, using other clinicians' outcomes as proxies for unmeasured confounders. We use the observed outcomes of clinicians who rarely use AI to approximate their own untreated outcomes and derive bounds on the resulting approximation error. We also establish conditions for exact identification even after all clinicians adopt AI, regardless of their intensity of use. Applying our framework to ambient AI scribes at Michigan Medicine, we estimated a reduction of 51 seconds in electronic health record (EHR) time per visit, with no significant change in weekly visits or total weekly EHR time. In a held-out pre-adoption period, we found evidence of bias in synthetic controls constructed from clinicians who never adopted AI and in conventional methods, whereas all confidence intervals included zero with our approach.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.AP"
+      ],
+      "primaryCategory": "stat.AP",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32890v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32890v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32871",
+      "title": "Fast exact p-values for tests on counts",
+      "authors": [
+        "Louis Abraham"
+      ],
+      "abstract": "For tests on counts (multinomial tests, contingency tables, tests on ordered categories, the Mann-Whitney test with ties, Barnard's and Boschloo's tests), software usually gives an approximate p-value. The approximation can be poor when expected counts or p-values are small. Exact p-values avoid this problem, but are thought to be slow. We give faster algorithms for these tests, most with a proved cost for $n$ observations and a fixed p-value. Most results are exact; the others are numerically exact: exact up to floating-point rounding. When the computation is too long, we give certified bounds for most tests: an interval that surely contains the p-value. They are the first certified bounds for tables larger than $2 \\times 2$ and for ordered categories. For multinomial tests with $k$ categories, the best known exact method costs $O(n^{(k-1)/2})$. We give two methods, of costs $O(n^{(k-2)/2})$ and $O(n^{\\lceil k/2\\rceil/2}\\log n)$; the second is faster for $k \\ge 5$. For an even $k$ and statistics $\\sum_i g_i(x_i)$, we prove that its exponent is optimal under the $k$-SUM hypothesis. For contingency tables with $N$ observations, R's fisher.test has no proved cost, and its time grows as $N^{1.4}$ for $2 \\times 3$ tables and $N^{5.6}$ for $4 \\times 4$ tables. Our cost is $O(N^{1/2})$ for $2 \\times 3$ tables and $O(N^3\\log N)$ for $4 \\times 4$ tables ($X^2$). For ordered categories, we reduce the cost of the Kolmogorov-Smirnov test on multinomial counts from $O(n^2\\log n)$ to $O(kn)$, and we give numerically exact p-values or certified bounds for the Cramér-von Mises, Anderson-Darling and Watson tests. For the Mann-Whitney test with ties, a numerically exact p-value costs $O(N^3\\log N)$ instead of $O(N^4)$. We provide exactcounts, a C++ library with bindings for Python and R, which also runs in the web browser. It is faster than the existing exact tools on every test of our benchmark.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "stat.CO",
+        "cs.DS",
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.CO",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32871v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32871v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32869",
+      "title": "Sensitivity Analysis of Grid-Battery Service Life and Revenue: A Demonstration with SAGE",
+      "authors": [
+        "Marcus M. Noack",
+        "Stephen J. Harris"
+      ],
+      "abstract": "We demonstrate a strategy for sensitivity analysis of grid-battery service life and revenue, using the SAGE simulator as a worked example. The strategy simulates fleets across declared ranges of uncertain aging and operating parameters, fits Gaussian-process models to the results, ranks the parameters for each outcome, and checks selected predictions with further simulations. In the example, ten parameters were varied jointly in 1,320 simulated fleets of 100 lithium iron phosphate grid storage systems, each serving until its energy capacity fell to 80% of its initial value or the 25-year simulation ended. Further simulations supported the leading estimated influences on average service. Calendar-aging curves with equal loss after one year at fixed conditions could still produce service lives differing by several years. Changing the outcome changed the priorities: variation in aging among systems mattered more for early retirement than for average service, and discharge duration affected the tradeoff between service and revenue. An evolving duck-curve price schedule, not a forecast, illustrated how assumed market conditions and dispatch parameters can change the results. Rankings and effect sizes depend on this model's aging laws, operating rules and parameter ranges; other studies can reuse the strategy but should not assume the same rankings.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "categories": [
+        "physics.app-ph",
+        "eess.SY",
+        "stat.AP"
+      ],
+      "primaryCategory": "physics.app-ph",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32869v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32869v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32827",
+      "title": "When Do Hierarchical Models Work in Panel Time Series? A Noise-Corrected Diagnostic and Validation Benchmark",
+      "authors": [
+        "Valentina V. Kuskova",
+        "Dmitry Zaytsev",
+        "Michael Coppedge"
+      ],
+      "abstract": "Choosing between pooled and hierarchical estimators in panel time series is guided by measured cross-unit heterogeneity. We show that conventional heterogeneity indices confound true coefficient variation with estimation noise that grows as per-unit series length shrinks, so thresholds calibrated on one panel geometry fail on another. We introduce a noise-corrected heterogeneity diagnostic, a null-debiased cross-sectional dependence statistic, and a reproducible benchmark for panel estimator-selection diagnostics. The benchmark comprises two tasks: recovering the latent generating regime of a panel and predicting, from pre-fit statistics alone, whether hierarchical modeling improves over its pooled component. Across held-out synthetic conditions, the corrected diagnostic identifies generating regimes with 95.6% accuracy, against 77.2% for the conventional index, 91.9% and 90.8% for DerSimonian-Laird and REML, and 99.2% for a recalibrated Pesaran-Yamagata slope-homogeneity statistic, which detects heterogeneity but, unlike the corrected index, does not measure it. On the estimator-outcome task, a signal-to-noise statistic predicts when hierarchical modeling is beneficial with AUC 0.90 for two estimator families, ahead of a cross-validated linear selector (AUC 0.83). Applied to a 134-country democracy panel, the corrected diagnostic shows that heterogeneity does not distinguish the region where hierarchical estimation fails to help: the region has the shortest series, and its apparent excess heterogeneity under the conventional index is estimation noise. On a second real panel of daily equity-index volatility, the opposite reading (homogeneous dynamics, common factor) is confirmed by held-out forecasting: demeaning is the decision that matters, and hierarchy adds nothing to pooled estimation. We release the benchmark, synthetic generators, evaluation protocol, and reproducible artifacts.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME",
         "cs.LG"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30119v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30119v1",
-      "doi": null
+      "pdfUrl": "https://arxiv.org/pdf/2612.32827v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32827v1",
+      "doi": "10.1145/3862868.3871578"
     },
     {
-      "id": "2612.30056",
-      "title": "Agent-Agnostic Inference",
+      "id": "2612.32820",
+      "title": "Ensemble Learning Outperforms BioPathNet in Knowledge Graph-Based Gene Prediction for Progeroid Aging Models, Neurodegenerative, and Monogenic Metabolic Disorders",
       "authors": [
-        "Luyuan Wang",
-        "Zhiqi Huang",
-        "Zijian Guo",
-        "Siyu Heng"
+        "Abolfazl Alipour"
       ],
-      "abstract": "AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents' analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the resulting reports using a prespecified scoring rule. We establish finite-sample Type I error control for the researcher's target null, even if the agent pursues a different hypothesis in every run, never tests the target null, conducts invalid statistical analyses, or hallucinates its findings. The underlying exchangeability principle extends naturally to a broad range of statistical problems, including conditional independence and goodness-of-fit testing. To reduce computational costs, we further develop a sequential procedure with nonasymptotic error bounds and establish its first-order asymptotic optimality in terms of the expected number of agent runs under prespecified error constraints. In a null experiment using data from a randomized clinical trial involving 6,030 patients, 10.6% of agent-reported p-values fell below 0.05, more than twice the nominal rejection rate. Even in the presence of such miscalibration, our agentic randomization test guarantees finite-sample Type I error control for every fixed finite population satisfying the target null.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "Biomedical knowledge graphs rank candidate disease genes, yet random edge splits can inflate performance through memorization, gene popularity, and information leakage. Such evaluations measure profile completion rather than prediction for an unseen disease. We evaluated gene ranking under disease holdout, withholding each target disease, close relatives, and related labels from training while retaining phenotype context. The primary cohort comprised segmental progeroid aging models, neurodegenerative disorders, and monogenic metabolic disorders. We compared BioPathNet, a Neural Bellman-Ford graph neural network that uses path-based reasoning, with gene degree, personalized PageRank, their equal percentile-rank consensus, and a target-label-free ensemble combining gradient boosting, matrix factorization, and phenotype-similarity voting. The ensemble outperformed BioPathNet and recovered withheld genes near the top most strongly in most disease groups, whereas BioPathNet outperformed degree and PageRank alone but performed comparably to their consensus. In seen-disease completion, BioPathNet achieved the best average ranking, although supervision counting matched its top-ten recovery and recovery of later-reported genes remained near zero for every method. Reanalysis of published splits showed diseases described as unseen remained in training supervision in most areas, and a simple disease-similarity rule beat published BioPathNet in cardiovascular drug ranking and nearly tied it in adrenal ranking. Our results suggest that the ensemble may provide a strong first-line approach for unseen diseases, under an hour on a CPU in checked runs versus about a day of GPU training for one BioPathNet seed on the primary cohort. Results support phenotype-guided transfer first for unseen diseases, graph models for completion, and disease-level holdout with simple baselines before discovery claims.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
-        "stat.ME",
-        "stat.ML"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30056v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30056v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30007",
-      "title": "Semiparametric Efficiency Bounds for Moment Restriction Models with Time Series Observations",
-      "authors": [
-        "Naoya Sueishi"
-      ],
-      "abstract": "A longstanding question in time series econometrics is whether estimators outside the GMM class can achieve greater precision than the optimally weighted GMM estimator under unconditional moment restrictions. We derive convolution and local asymptotic minimax lower bounds from strongly mixing stationary time series experiments without imposing a specific dynamic model. Our main contribution is a method for constructing explicit local alternatives that are contiguous to the baseline, satisfy the moment restrictions, and preserve stationarity. These alternatives yield a convolution bound for estimators that are regular along them and a local asymptotic minimax lower bound for arbitrary estimator sequences. The Gaussian benchmark underlying both bounds has the same covariance matrix as the asymptotic distribution of the optimally weighted GMM estimator. We also establish sharpness of these bounds within a class of moment-compatible families of stationary processes whose induced experiments are locally asymptotically normal. Within these families, estimators that admit the efficient asymptotic linear representation attain the bounds.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "econ.EM"
-      ],
-      "primaryCategory": "econ.EM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30007v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30007v1",
-      "doi": null
-    },
-    {
-      "id": "2612.30004",
-      "title": "From Distances to Hazards: Cox Regression with Metric-Space Covariates",
-      "authors": [
-        "Renwen Luo",
-        "Chuoxin Ma",
-        "Jianxin Pan"
-      ],
-      "abstract": "We propose a Cox proportional hazards model for right-censored data with covariates in general metric spaces. The model relates covariates to the hazard function through a contrast of squared distances that extends the Euclidean inner product to general metric spaces. It requires neither geodesics nor a Euclidean embedding. The regression parameter lies in the same metric space as the covariate. Among covariate values at the same distance from a given anchor, those closer to the regression parameter correspond to higher hazards. We therefore call this parameter the high-risk reference object. We give conditions under which the regression parameter is identifiable and its maximum partial likelihood estimator is consistent. We also develop asymptotic theory for estimators of the cumulative baseline hazard, the conditional cumulative hazard and the conditional survival function. In simulations, the proposed survival estimator has smaller mean integrated squared prediction error than nearest-neighbor and kernel survival estimators. In our analysis of gut microbiome data from patients with liver disease, the estimated high-risk reference object is a combination of species associated with elevated 90-day mortality.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.30004v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.30004v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29981",
-      "title": "Designing Experimental Selection Correction with Multiple Secondary Outcomes",
-      "authors": [
-        "Chen Chen",
-        "Zihan Wang",
-        "Xinghao Qiao",
-        "Dong Li"
-      ],
-      "abstract": "Researchers increasingly have access to observational data containing primary and multiple secondary outcomes, together with randomized experiments in which only secondary outcomes are measured. Experimental selection correction (ESC) leverages experimental evidence to correct selection bias in observational estimation of the primary average treatment effect (ATE). Existing ESC methods, however, typically treat the set of measured secondary outcomes and the treatment-assignment rule as fixed, resulting in potential efficiency loss. We address this limitation by developing a novel experimental design framework that jointly optimizes secondary-outcome selection and treatment assignment under resource constraints, accounting for the tradeoff between the informativeness and measurement costs of secondary outcomes. We characterize the oracle design that minimizes the semiparametric efficiency bound for estimation of the ATE. To learn the design, we propose EfficientESC, a two-stage procedure that uses observational data and a randomized pilot to determine the design for the main experiment. We further extend the procedure to reuse the pilot sample in the final ATE estimation to improve its finite-sample efficiency. We show that the learned design converges to the oracle design, and the proposed ATE estimators are asymptotically normal and attain the minimized semiparametric efficiency bound. Extensive simulations demonstrate the efficiency gains over competing methods in finite samples.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME",
-        "econ.EM"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29981v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29981v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29947",
-      "title": "Integrative Analysis of Plasma Proteomics and Magnetic Resonance Imaging for Alzheimer's Disease and Cognitive Function",
-      "authors": [
-        "Borui Tang",
-        "Yue Yang",
-        "Ting Li",
-        "Zehui Sun",
-        "Tengfei Li",
-        "Hongtu Zhu"
-      ],
-      "abstract": "Alzheimer's disease (AD) lacks curative treatments, making it essential to identify biomarkers that explain both AD risk and variation in cognitive performance. Plasma proteins, brain imaging and cardiac imaging have each been linked to AD and cognitive decline, but biobank studies often measure them on different subsets of participants, resulting in block-wise missingness. Complete-case analysis discards most of the sample, and imputing whole modalities can introduce bias. We propose a double machine learning framework for block-wise missing data (DML-BM), built from a Neyman-orthogonal score that uses every subject with at least one observed modality. Applied to 97,070 UK Biobank participants, it relates 402 biomarker features to an AD-proxy score and 11 cognitive traits. Plasma GFAP, NEFL and SYT1 show the most significant positive associations with the AD-proxy and plasma VGF the most significant negative one. Visual-network connectivity is the imaging signal most widely shared across the cognitive traits. The complete cases alone yield two AD-proxy discoveries, while DML-BM yields six. Moreover, we investigate the variance in outcomes explained by each modality. Plasma proteomics accounts for the largest share for the AD-proxy, while brain volumes and diffusion metrics explain a similar share for the cognitive traits.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.AP",
+        "q-bio.GN",
         "q-bio.QM"
       ],
-      "primaryCategory": "stat.AP",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29947v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29947v1",
+      "primaryCategory": "q-bio.GN",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32820v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32820v1",
       "doi": null
     },
     {
-      "id": "2612.29917",
-      "title": "How to Fit Predictive Models for Design-Based Inference under Complex Sampling",
+      "id": "2612.32814",
+      "title": "Vector Autoregression with Attention for High-Dimensional Time-Series",
       "authors": [
-        "Alessandro Sinai",
-        "Lihua Lei",
-        "Xiaoman Luo",
-        "Wenjing Zheng"
+        "Yuan Gao",
+        "Feng Li",
+        "Xuening Zhu",
+        "Hansheng Wang"
       ],
-      "abstract": "In many applications, researchers are interested in estimating statistical quantities that describe the finite population under study. However, the outcomes needed to estimate them, which may include survey responses or expert labels, can be costly or time-consuming to measure. These outcomes may then be observed only for a relatively small sample, which makes it challenging for researchers to obtain accurate statistical estimates. Nonetheless, it is often the case that auxiliary information (e.g., administrative records in traditional surveys or labels generated by large language models in content moderation audits for online platforms) is available for the entire finite population. We study how to combine the outcomes measured on a sample drawn under a known sampling design with a working model in order to obtain more precise estimates of the parameters of interest. To this end, we develop a purely design-based asymptotic theory of a generalized difference-type estimator for $M$-estimands under the broad class of strongly Rayleigh sampling designs. Finally, we propose a statistically efficient way to fit the working model by minimizing a design-optimal empirical risk that targets the asymptotic variance of the estimator. The precision gains resulting from this fitting criterion, which are especially noticeable under misspecification of the working model, are illustrated with both simulated and real-world data.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "categories": [
-        "stat.ME",
-        "math.ST"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29917v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29917v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29868",
-      "title": "Ratio-based asymmetric unit distributions from transformed correlated Gumbel variables",
-      "authors": [
-        "Roberto Vila",
-        "Felipe Quintino"
-      ],
-      "abstract": "This paper introduces and studies a flexible class of probability distributions defined on the unit interval based on transformed correlated Gumbel variables. Starting from a stochastic representation involving differences of correlated Gumbel random variables, several extensions are proposed through power transformations, size-biased constructions, truncation mechanisms, and density tilting. These include the symmetric unit-Gumbel, skewed unit-Gumbel, extended unit-Gumbel, exponentially tilted unit-Gumbel, size-biased unit-Gumbel, and bimodal unit-Gumbel distributions. For each model, we derive stochastic representations, probability density functions, and quantile functions. The proposed framework preserves tractability while offering increased shape flexibility, allowing for skewness, tail control, and bimodality. These features make the new families attractive for modeling data restricted to the unit interval, with potential applications in reliability, finance, and environmental studies. To highlight the applicability of our results, the performance of the models is evaluated through modeling four real-life datasets.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
+      "abstract": "High-dimensional time-series often exhibit complex cross-component dependence, yet a reliable network describing such dependence is not always available. We propose a vector autoregression model with attention that uses observed component characteristics to model cross-component interactions. The model combines component-specific autoregression with an attention-weighted lag constructed from feature similarities. This allows information sharing across series without requiring a prespecified network or estimating an unrestricted coefficient matrix. We establish strict stationarity and develop quasi-maximum likelihood theory under non-Gaussian innovations, revealing different convergence rates for the shared attention parameter and component-specific parameters. For panels with many more series than observations, we develop a two-stage estimator using a subsampled concentrated quasi-likelihood to estimate the attention parameter. Subsampling reduces repeated attention calculations. Under suitable conditions, a growing subset of components suffices for fixed component-specific estimators to attain the same limiting distributions as if the attention parameter were known. Simulation studies support the theoretical findings and demonstrate the computational advantage of the two-stage procedure. An application to 21,800 accounting-strategy risk series shows that feature-guided attention improves forecasting accuracy across five base models.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ME"
       ],
       "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29868v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29868v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32814v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32814v1",
       "doi": null
     },
     {
-      "id": "2612.29721",
-      "title": "Variational exact recursive Bayes for fitting marked point process models",
+      "id": "2612.32693",
+      "title": "Deep Generative Modeling for Functional Data: A Variational Autoencoder Approach",
       "authors": [
-        "Rachael Ren",
-        "Mevin B. Hooten",
-        "Toryn L. J. Schafer",
-        "Benjamin Hoose",
-        "Jamie N. Womble",
-        "Scott Gende"
+        "Ruizheng Bai",
+        "Rajarshi Guhaniyogi",
+        "Bani Mallick"
       ],
-      "abstract": "Marked point process (MPP) models are useful for analyzing point pattern data that have observed marks. We consider MPP models that capture both spatial heterogeneity and the relationship between point intensity and mark values. Similar to other spatial point process models, current exact Bayesian methods for fitting MPP models are computationally expensive because they require approximating an intractable integral each time parameters are updated. We leverage the computational speed of variational inference (VI) and parallel computing resources using a multi-stage recursive Bayes framework to obtain fast and exact Bayesian inference for MPP model parameters and derived quantities. We demonstrate this approach using a simulation study and analyze marked point pattern data on loggerhead sea turtle (Caretta caretta) nesting and harbor seal (Phoca vitulina) demography.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29721v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29721v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29670",
-      "title": "geossm: A Python Package for Multivariate Spatio-Temporal Process Modelling",
-      "authors": [
-        "Jacopo Rodeschini",
-        "Lorenzo Tedesco",
-        "Philipp Otto"
-      ],
-      "abstract": "Modelling modern spatio-temporal data, such as remote-sensing observations, requires a scalable computational framework that can accommodate complex dependence structures. We develop geossm, a Python package implementing a low-rank Gaussian state-space model (LR-SSM) for multivariate spatio-temporal processes. The package embeds the Stochastic Partial Differential Equation (SPDE) approach in a state-space framework to approximate spatial dependence on a coarse triangulation of the spatial domain, yielding a scalable Kalman filter while preserving the model's physical interpretation. Parameters are estimated by maximum likelihood using the expectation--maximisation (EM) algorithm. The package relies on JAX for numerical computation, automatic differentiation and just-in-time (JIT) compilation, so the same code runs on CPU, GPU or TPU backends. Estimation, goodness of fit and dynamic kriging are demonstrated in two case studies on ground-level air quality in Italy: a univariate $\\mathrm{PM}_{10}$ model and a bivariate $\\mathrm{PM}_{10}$--$\\mathrm{PM}_{2.5}$ model.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.CO",
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.CO",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29670v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29670v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29662",
-      "title": "Data assimilation and model validation for collective behavior",
-      "authors": [
-        "Jasper Weinburd",
-        "John Maclean",
-        "W. Christopher Strickland",
-        "Rebecca A. Everett",
-        "Maryann E. Hohn",
-        "J. Edward F. Green",
-        "Andrew J. Bernoff"
-      ],
-      "abstract": "Numerous biological systems exhibit self-organized collective migration, consisting of aligned groups of individuals with no leader. Many models have been proposed for the interaction of agents in these groups, leading to a multitude of mechanisms that plausibly could produce the observed aligned motion. Even with plentiful and detailed field observations, distinguishing between these models and tuning the parameters within them is challenging at best, particularly when the data includes a large proportion of noise. In this paper we describe an algorithm for validating proposed models. Initially, we apply a Bayesian particle filter to tune the parameters in a candidate model by examining field data on the microscale using the instantaneous positions and orientations of the agents. We also estimate the amplitude of an additive Brownian noise. If a candidate mechanism produces a plausible navigation model, we then simulate the corresponding agent-based model and look at macroscale observables, such as polarization (which measures alignment). Finally, we compare the macroscale observables of the simulated data to those of field data and test for a match. We prototype this method on trajectory data for aligned hopper bands of the Australian plague locust (Chortoicetes terminifera). We consider two models for locust interaction: one that considers only the nearest neighbor and one that considers an average over many neighbors. Both of these mechanisms produce plausible microscale models, but the first model fails the macroscale alignment test while the second passes, yielding a plausible interaction model. This promising result validates the proposed strategy; looking forward, we plan to test a broader array of potential interaction models and macroscale observables to further elucidate which mechanisms may explain the observed behavior.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "q-bio.QM"
-      ],
-      "primaryCategory": "q-bio.QM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29662v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29662v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29638",
-      "title": "The Role of Production Concentration and Perishability in the Structure of Agricultural Trade Networks in West Africa",
-      "authors": [
-        "Lacey Harris-Coble",
-        "Olivier J. Walther"
-      ],
-      "abstract": "Agricultural trade networks move agricultural food products between places of production and consumption, and are critical to food security and economic development in West Africa. However, their subnational structure remains poorly understood due to limited data availability and a high level of informal trade. This article uses disaggregated trade data collected from 2010 to 2022 by the Permanent Interstate Committee for Drought Control in the Sahel (CILSS) to characterize and compare five crop trade networks: maize, millet, rice, onion and tomato. Drawing a conceptual framework rooted in economic geography, we hypothesize that crop trade network structures are shaped by two factors: perishability, which limits the distance a crop can travel before spoiling, and spatial concentration in production, which centralizes flows around a small number of markets. We characterize the regional geography of each trade network and compare the crop networks based on measures of centralization and connectivity to examine whether differences in perishability and production concentration can explain observed differences in network structure. As predicted, the maize and millet trade networks had higher modularity and flow redundancy reflecting spatially dispersed production, while the onion trade network was highly centralized due to intensive production in a few specific areas. However, the rice and tomato trade networks shared structural similarities, which could be due to the importance of urban consumption for these crops. The regional scale of agricultural trade networks should encourage West African countries to harmonize their food security policies and shift from a \"corridor\" to a more networked perspective.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.AP"
-      ],
-      "primaryCategory": "stat.AP",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29638v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29638v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29607",
-      "title": "Bias and Variance of Nearest-Neighbour Mass Imputation Estimators for Integrating Probability and Nonprobability Samples",
-      "authors": [
-        "Zefan Liu",
-        "Pengfei Li",
-        "Changbao Wu"
-      ],
-      "abstract": "We study the asymptotic bias and variance of single-donor nearest-neighbour mass imputation estimators of a finite population mean in a two-sample data integration setting. A nonprobability sample contains observations on both the study and auxiliary variables, while a reference probability sample provides information on the auxiliary variables. We characterize the order of the matching bias, and identify conditions on the number of matching variables and the sampling fraction of the reference probability sample under which this bias is asymptotically negligible. We propose a bias-corrected estimator based on a working regression model. The correction removes the leading bias when the working model is correctly specified, and under model misspecification the corrected estimator retains the same asymptotic order for the matching bias as the unadjusted estimator. We derive asymptotic variances of the unadjusted and the bias-corrected estimators and construct a valid variance estimator. A simulation study illustrates the effectiveness of the bias correction and the performance of the variance estimator.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "math.ST",
-        "stat.ME"
-      ],
-      "primaryCategory": "math.ST",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29607v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29607v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29603",
-      "title": "Reconstructing Means and Standard Deviations from Reported Quantiles: An Order-Statistic Likelihood Framework",
-      "authors": [
-        "Guoqing Diao",
-        "Margaret Gamalo"
-      ],
-      "abstract": "Meta-analyses of continuous outcomes commonly require the sample mean and standard deviation (SD), although primary studies frequently report medians with interquartile ranges, ranges, or five-number summaries. Existing conversion methods generally assume normality, posit a transformation to normality, or use unweighted quantile matching. We propose a likelihood-based framework using a finite-sample order-statistic likelihood for integer ranks and a rank-based working likelihood for interpolated quantiles. The method accommodates three- and five-element summaries, supports a broad library of candidate distributions, and uses AIC or a working BIC for distribution selection. Population moments from the fitted distribution serve as model-based substitutes for the unreported sample mean and SD. A selection-refitting parametric bootstrap quantifies uncertainty in these moments under the working model. An R package qomle and an accompanying interactive Shiny application, publicly available on GitHub and Posit Connect Cloud, respectively, implement the proposed and existing methods through a common interface. Four simulation studies showed that the proposed method is broadly competitive across real-valued, positive-support, shifted, and bounded outcomes, and that five-element summaries generally yield the most reliable reconstruction. For $n=500$ and five-element summaries, additive Wald intervals for the mean, log-scale Wald intervals for the SD, and bias-corrected percentile bootstrap intervals generally achieved satisfactory coverage for the mean and in most cases for the SD. No estimator was uniformly superior across distributions, reporting scenarios, and estimands. We further conducted a reconstruction benchmark using one continuous variable from each of 14 publicly available medical datasets.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ME",
-        "stat.CO"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29603v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29603v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29595",
-      "title": "Identification of Diffusion and Reaction Functions from Stochastic Diffusion-Reaction PDEs",
-      "authors": [
-        "Ziheng Guo",
-        "Igor Cialenco",
-        "Ming Zhong"
-      ],
-      "abstract": "We study the identification of a spatially varying diffusion coefficient $θ(x)$ and a nonlinear reaction function $f(u)$ in a one-dimensional stochastic reaction-diffusion equation driven by additive space-time white noise, from continuous-time observations of finitely many spectral modes of a single solution path. We close the projected system on the observed modes and represent $θ$ and $f$ in finite-dimensional hypothesis spaces. Girsanov's theorem yields a negative log-likelihood for the closed system that is quadratic in the unknown coefficients. We use it as a negative log-quasi-likelihood for the observed modes. Joint estimation reduces to a single linear system whose invertibility is characterized by a feature-rank condition. We propose a joint estimator of $θ$ and $f$, and a sequential estimator that first estimates $θ$ with the reaction omitted and then learns $f$ with the learned $\\hatθ$. We show that the estimation error nevertheless decomposes exactly into a closure bias, which enters only through its projection onto the features, and a martingale term whose quadratic variation is the information matrix. This yields consistency and asymptotic normality under explicit conditions on the information and the projected closure residual. In simulations of the stochastic Allen--Cahn equation, the variability of the diffusion estimator decreases as more modes are observed, both with and without a reaction term. The variability of the reaction estimator decreases as the observation horizon grows.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "math.ST",
-        "math.PR",
-        "stat.ME"
-      ],
-      "primaryCategory": "math.ST",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29595v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29595v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29541",
-      "title": "Survey-weighted Bayesian latent class analysis of household food consumption patterns in Mongolia: evidence from the Household Socio-Economic Survey 2024-2025",
-      "authors": [
-        "Enkhbayar Sundui",
-        "N. Purevtsogt"
-      ],
-      "abstract": "National household budget surveys record what households consume, item by item, but official statistics usually summarise these data as average quantities of a few broad food groups. We identify household food consumption patterns in Mongolia from the 2024 and 2025 rounds of the Household Socio-Economic Survey (HSES; 15,513 and 7,859 households) using a weighted overfitted latent class analysis (WOLCA) that accounts for the stratified, clustered, unequal-probability design. Weekly consumption was aggregated into 29 food groups coded into four levels. Sampling weights enter through a pseudo-likelihood, the number of classes is chosen with an overfitted Dirichlet mixture, and posterior draws are rescaled with the Williams-Savitsky post-processing adjustment. In 2024 the model identified five patterns: mixed staples (26.2%; 95% interval 22.9-29.6), traditional pastoral (19.2%), diverse urban (18.8%), limited variety (18.1%) and diverse, high quantity (17.7%). Design adjustment widened the intervals for class shares 2.5-5.3-fold (median design effect 3.8). The traditional pastoral pattern accounted for 58% of countryside households, and the mixed-staples pattern, typical of large urban households with children, contained 59% of food-stamp recipients. An independent fit to the 2025 data recovered all five patterns and two additional ones, one of which corresponds to the largest residual dependence in 2024 (mutton versus beef). Holding the 2024 profiles fixed, the share of urban households in the diverse urban pattern rose by 8.7 percentage points (5.6-11.7) between 2024 and 2025. Design-consistent Bayesian clustering of routinely collected survey data can yield interpretable, reproducible dietary patterns for monitoring and targeting.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.AP",
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.AP",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29541v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29541v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29394",
-      "title": "Reading the Court: A Nonparametric Framework for Testing and Localizing Differences in Shot Patterns",
-      "authors": [
-        "Yi-Syuan Yen",
-        "Guanyu Hu",
-        "Thomas C. M. Lee"
-      ],
-      "abstract": "In modern basketball analytics, aggregate box-score metrics and predefined court zones routinely obscure where and how players' shooting patterns differ, limiting actionable insights for scouting, lineup construction, and player development. Addressing this requires a statistical framework that both tests whether two spatial point processes share the same underlying distribution and pinpoints where they diverge. We propose NESTS (Nonparametric Evidence-combining Spatial Test with Sharpened intensities), a unified testing and localization framework for comparing two spatial point processes. NESTS first estimates each intensity surface using our proposed Nearest-neighbor Sharpened Kernel Intensity Estimator (NSKIE), a bias-reduced nonparametric estimator. It then applies a permutation-based combination test that integrates complementary discrepancy measures, including the grey-scale Delta metric and a depth-based Kolmogorov-Smirnov statistic in polar coordinates, to capture distinct spatial variations. This framework offers two primary advantages: synthesizing complementary metrics yields higher statistical power than competing methods while maintaining Type I error control, and the discrepancy measures naturally produce interpretable visual maps localizing differences at a data-driven resolution. Simulation studies across diverse intensity surfaces confirm valid Type I error control and consistent power gains. Finally, an application to NBA shot-chart data demonstrates NESTS's ability to detect subtle shooting differences and identify the court regions where they are most pronounced.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ME",
-        "stat.AP"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29394v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29394v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29377",
-      "title": "The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model",
-      "authors": [
-        "José Ignacio Hernández"
-      ],
-      "abstract": "Kuhn-Tucker demand models, such as the multiple discrete-continuous extreme value (MDCEV) model, require the analyst to fix the baseline utility a priori, and a misspecification carries over to predicted demand, corners, elasticities and welfare. This paper proposes the discrete-continuous choice neural network (DCC-NN), which adds a neural network shared across goods to the baseline utility of the MDCEV and keeps its likelihood, error term and budget constraint, hence its corner probabilities and compensating variation, so that it nests the MDCEV. It is compared with the MDCEV on eight synthetic datasets and three observed datasets (UK time use, Canadian recreation and Chilean food expenditure), each with a pseudo-synthetic twin. Where only the baseline utility of the MDCEV is misspecified, the DCC-NN recovers 77% to 91% of the log-likelihood that the MDCEV loses against the true model on the synthetic and pseudo-synthetic data, and estimates the baseline utility, welfare and elasticities more accurately. Where the MDCEV is correctly specified, no network is selected. On the observed data, the DCC-NN fits better on time use and food expenditure, by 0.0359 and 0.0508 per observation, is not distinguished on recreation, and gives nearly the same welfare and elasticities where prices vary. Under additive separability and i.i.d. Gumbel errors, the DCC-NN hence complements the MDCEV where the baseline utility is uncertain.",
-      "published": "2026-12-17",
-      "updated": "2026-12-18",
-      "categories": [
-        "econ.EM",
-        "stat.ML"
-      ],
-      "primaryCategory": "econ.EM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29377v2",
-      "arxivUrl": "http://arxiv.org/abs/2612.29377v2",
-      "doi": null
-    },
-    {
-      "id": "2612.29350",
-      "title": "Certified mirror randomized benchmarking without assuming exponential decay",
-      "authors": [
-        "Nicolo Colombo"
-      ],
-      "abstract": "Mirror randomized benchmarking (MRB) underlies several error metrics hardware developers report, such as layer error rates, layer fidelities, and errors per layered gate. Computing their uncertainty requires assuming the process polarization decays exponentially with the circuit depth. The assumption rarely holds in real-world hardware. We compute error bars that are valid without it and for a finite number of circuits. The distribution of the random circuits is also arbitrary and can be fixed in advance. We only require that the circuits are sampled independently: the device may drift during a run, and the guarantees then hold for its performance averaged over the run. Focusing on MRB, we obtain our certified confidence intervals for the process polarization using a recent testing-by-betting statistical approach. The intervals hold simultaneously for every depth range. To compare with standard RB all-depth average error rates, we use the certified intervals to design a test of the exponential decay assumption. When the test rejects the assumption, we quantify the departure from an exponential decay within the certified intervals for all depths. We prove our claims theoretically and test them against traditional approaches, such as $χ^2$ and bootstrap, on simulations matched to, and runs on, Rigetti and IBM superconducting processors. Remarkably, we rejected the exponential-decay hypothesis in all our hardware runs, showing the practical need for assumption-free certification.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "quant-ph",
-        "math.ST",
-        "stat.ME"
-      ],
-      "primaryCategory": "quant-ph",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29350v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29350v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29319",
-      "title": "Posterior Sampling in Gaussian Mixture Models Beyond the Clusterability Threshold",
-      "authors": [
-        "Syamantak Kumar",
-        "Purnamrita Sarkar",
-        "Kevin Tian",
-        "Yusong Zhu"
-      ],
-      "abstract": "Posterior sampling is a natural framework for quantifying uncertainty in Bayesian hierarchical models when latent variables cannot be reliably estimated. We study posterior sampling in Gaussian mixture models (GMMs). GMMs exhibit a particularly strong contrast between estimation and posterior sampling. Even weak clustering (recovering latent labels) is provably impossible at low signal-to-noise ratios $σ^{-1} \\ll 1$, whereas posterior sampling is always information-theoretically well-defined (albeit with a naïve runtime of $\\exp(Ω(n))$, where $n$ is the sample size). We design a polynomial-time algorithm for sampling from the posterior distribution of a GMM over $\\mathbb{R}^d$ with $k = o(d)$ components, each with an i.i.d.\\ mean $\\sim \\mathcal{N}(\\mathbf{0}_d, \\frac 1 d \\mathbf{I}_d)$ and covariance $σ^2 \\mathbf{I}_d$, under a Dirichlet prior on mixing weights. Our algorithm draws $n = d^3\\cdot {\\rm poly}(k, (1 + σ))$ samples and runs in $nd^2\\cdot{\\rm poly}(k, (1 + σ))$ time, at any $σ> 0$ (including those precluding clustering), and also extends to nonuniform Dirichlet priors. To our knowledge, this is the first provable polynomial-time GMM posterior sampler even for $k = 3$ and a uniform prior. En route to our main result, we develop a general toolkit for posterior sampling in hierarchical Bayesian models, consisting of two ingredients: estimation as preconditioning, and functional inequalities for mixtures. These tools are synthesized from the existing literature, and have a particularly rich interplay in the context of Gibbs sampling with latent variables. We demonstrate the flexibility of our toolkit by applying it to design an analogous posterior sampler for \\emph{mixtures of linear regressions}, as well as showing that it recovers known results on mixing in Bayesian probit regression [LeeZ26, AZ26] and Ising models [EKZ22, AJKPV21].",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
+      "abstract": "Functional regression provides a flexible framework for relating scalar covariates to functional outcomes, but existing methods often rely on linear low-rank representations or prespecified covariance structures to model subject-specific variation. We propose a functional regression variational autoencoder (FRVAE) based on a varying-coefficient formulation, where subject-specific coefficient functions lie on a low-dimensional manifold learned through shared basis functions and a nonlinear mapping. This construction avoids prespecifying a covariance kernel while retaining low-rank functional structure and allowing richer nonlinear representations. Through simulations and spatiotemporal applications, we show that FRVAE effectively recovers latent functions, provides informative uncertainty quantification, and remains competitive with classical functional regression, Gaussian process, and neural representation-learning methods.",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "categories": [
         "stat.ML",
-        "cs.DS",
         "cs.LG",
-        "math.ST",
         "stat.ME"
       ],
       "primaryCategory": "stat.ML",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29319v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29319v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32693v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32693v1",
       "doi": null
     },
     {
-      "id": "2612.29308",
-      "title": "Comparing approaches to screening for cognitive impairment during sleep studies in the George B. Moody PhysioNet Challenge 2026",
+      "id": "2612.32651",
+      "title": "Nonparametric Identification and Estimation of Demand Price Elasticities under Endogeneity",
       "authors": [
-        "Xavier A Velez",
-        "Audrey Weigle",
-        "Qichen Li",
-        "Zuzana Koscova",
-        "Haoqi Sun",
-        "Shenghan Wen",
-        "Umakanth Katwa",
-        "Robert Thomas",
-        "Dennis Hwang",
-        "Lynn M Trotti",
-        "Emmanuel Mignot",
-        "Reza Sameni",
-        "Samaneh Nasiri",
-        "M Brandon Westover",
-        "Yashar Kiarashi",
-        "Matthew A Reyna",
-        "Gari D Clifford"
+        "Javier Fuertes-Pina"
       ],
-      "abstract": "Sleep disturbances are associated with early neurodegeneration, and polysomnography (PSG) captures electrocortical, motor, autonomic, and respiratory physiology that may contain biomarkers of cognitive decline. The George B. Moody PhysioNet Challenge 2026 asked teams to predict mild cognitive impairment, Alzheimer's disease, or dementia one to six years after a clinical PSG. Submissions were evaluated using age-conditioned AUROC (AC-AUROC) on data from a held-out institution. Identical data and evaluation across teams enabled comparison of modeling choices. We analyzed 41 submissions by tracing training and inference code with large language model assistance and manual verification. A 26-item rubric captured architecture, training objectives, signal and annotation inputs, and demographics. A five-class architectural taxonomy explained 26% of performance-rank variance, and we profiled 700 library calls. Teams combining classical machine learning with custom neural networks, without pretrained foundation models, achieved the highest AC-AUROC (mean 0.70 vs. 0.61-0.65; FDR-adjusted q = 0.018). Custom representation learning had the strongest positive association with performance (FDR-adjusted q = 0.002), whereas frozen foundation models showed no detectable association. Electrooculography input was negatively associated with performance, potentially reflecting broad multimodal input without an effective integration strategy. Fusion modeling with ECG or EMG was positively associated with performance. Similarity in library calls tracked similarity in performance (Mantel r = 0.20; p = 0.002). The best submissions achieved AC-AUROC below 0.75, suggesting that a single night of PSG contains information associated with future cognitive impairment but may not yet support reliable screening.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
+      "abstract": "This paper identifies and estimates conditional average structural elasticities in nonseparable triangular systems with endogenous regressors. Unlike elasticities of conditional mean demand, these objects capture average behavioral responsiveness. Identification accommodates multiple endogenous regressors and multidimensional unobserved heterogeneity without imposing demand-index restrictions, reduced-form monotonicity, or an ordering of endogenous regressors. Instead, a control-function restriction on the price-generating process identifies the entire elasticity matrix from derivatives of observable conditional expectations without recovering the underlying demand system. For estimation, I develop a sparse multi-output deep neural network approach and derive non-asymptotic convergence rates under suitable network and first-stage conditions. Monte Carlo experiments assess the estimator across alternative demand systems, and an application to Dominick's Finer Foods scanner data illustrates heterogeneity in own- and cross-price elasticities.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
       "categories": [
-        "q-bio.QM",
-        "cs.LG",
-        "eess.SP"
+        "econ.EM"
       ],
-      "primaryCategory": "q-bio.QM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29308v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29308v1",
+      "primaryCategory": "econ.EM",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32651v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32651v1",
       "doi": null
     },
     {
-      "id": "2612.29251",
-      "title": "Hierarchical Bayesian Calibration of Low-Fidelity Models with Physics-Informed Gaussian Process Priors",
+      "id": "2612.32600",
+      "title": "Reinforcement Tractography: a Hybrid Approach for Robust Segmentation of Complex Fiber Bundles",
       "authors": [
-        "Michail Spitieris",
-        "Ingelin STeinsland"
+        "Ryan P. Cabeen",
+        "Arthur W. Toga"
       ],
-      "abstract": "Accounting for model discrepancy in Bayesian calibration can leave the physical parameters of scientific interest weakly identified from observations of a single system. We propose a hierarchical Bayesian framework in which information is shared across a population of related systems. Each individual is described by a low-fidelity physical model and a Gaussian process (GP) discrepancy, where the physical model is either evaluated directly or encoded through physics-informed GP priors. The individuals share information through population distributions for the physical parameters and for the discrepancy covariance parameters, or, alternatively, through discrepancy covariance parameters common to all individuals. Given the population parameters, the individuals are conditionally independent and the likelihood factorizes over them. For large populations, we propose an amortized two-stage scheme, in which a normalizing flow trained on simulated data proposes individual posteriors, the proposals are corrected by importance sampling with the exact likelihood, and the corrected draws are used to approximate the population posterior. In the simulation studies, hierarchical calibration reduces the individual 95\\% credible interval widths by 31--70\\% on average, and the intervals still contain the true parameter values, while in the real data application the reduction is approximately 60\\%. For population sizes where Hamiltonian Monte Carlo (HMC) is feasible, the amortized scheme gives posterior estimates of the physical parameters close to those of HMC, at a substantially lower computational cost.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ME",
-        "cs.LG",
-        "stat.ML"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29251v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29251v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29227",
-      "title": "Where Do Configurations Become Sufficient? Estimating Configurational Sufficiency Frontiers With SuF-QCA",
-      "authors": [
-        "Yuki Toyoda"
-      ],
-      "abstract": "Organizational researchers increasingly apply fuzzy-set qualitative comparative analysis (fsQCA) to large-N data. This method fixes calibration anchors and a consistency cutoff before analysis; with continuous, error-prone conditions, small changes in these settings can alter the solution. Robustness protocols, threshold sweeps, permutation tests, and analyses of sufficiency in degree each address part of this problem; however, none estimates the level at which a combination of conditions becomes sufficient. We define this level as an estimand, the configurational sufficiency frontier, and propose Sufficiency Frontier QCA (SuF-QCA), a data-driven threshold estimation procedure complementing fsQCA. For each product term, SuF-QCA lowers one rank threshold shared by its conditions until the share of exceptions first exceeds a chosen q, selects terms using a permutation test that includes this search, and reports raw-scale thresholds in QCA form. In simulations, it recovered the true structure more often than fsQCA (77% vs. 25%; 43% vs. 10% with measurement error) and reported terms in 2.5% of null datasets at N = 300. A reanalysis of Global Entrepreneurship Monitor data from a published fsQCA study separates resampling-stable from unstable terms.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ME"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29227v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29227v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29218",
-      "title": "MisLocus: A single-cell imaging benchmark for protein mislocalization",
-      "authors": [
-        "Johan Fredin Haslum",
-        "Alán F. Muñoz",
-        "Cihan Ruan",
-        "Anne E. Carpenter",
-        "Shantanu Singh",
-        "Runxi Shen"
-      ],
-      "abstract": "Genetic variants that alter the location of proteins within cells can disrupt protein function and contribute to disease. Microscopy can detect protein mislocalization, but benchmarking image representations for automated detection requires data for reference (healthy) proteins and their variants, with replicates that separate biological signal from technical variation. We introduce MisLocus, a single-cell imaging benchmark for variant-induced protein mislocalization. It contains approximately 3.3 million single-cell images, covering 250 reference proteins and 1,291 variants, with experimental replicates spanning imaging wells, plates, and batches. We evaluate 19 image representations from five model families (CellProfiler, Cytoself, SubCell, MorphEM, and DINOv3), including handcrafted features, pretrained representations, and models retrained or fine-tuned on MisLocus, alongside four intensity and cell-count baselines. We assess representations along three complementary axes: detecting variant-induced mislocalizations, testing agreement between mislocalization scores and clinical pathogenicity, and organizing reference proteins by annotated subcellular localization. We find that no single representation dominates all evaluation axes. When a supervised classifier is trained for each reference-variant pair, all image representations achieve similar agreement with expert visual mislocalization annotations and clinical variant classifications. However, when evaluated directly in embedding space without classifier training (via nearest-neighbor retrieval), representations diverge sharply: a SubCell model fine-tuned on MisLocus best aligns with expert and clinical labels and best organizes proteins by subcellular localization. MisLocus establishes a controlled and reproducible framework for benchmarking how well single-cell microscopy representations detect protein mislocalization.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
+      "abstract": "We develop and evaluate a novel hybrid tractography algorithm for improved segmentation of complex fiber bundles from diffusion magnetic resonance imaging datasets. We propose an approach inspired by reinforcement learning that combines the strengths of both probabilistic and deterministic tractography to better resolve pathways dominated by crossing fibers. Given a fiber bundle query, our approach first explores an array of possible pathways probabilistically, and then exploits this information with streamline tractography using globally optimal fiber compartment assignment in a conditional random field. We quantitatively evaluated our approach in comparison with deterministic and probabilistic approaches using a realistic phantom with Tractometer and 88 test-retest scans from the Human Connectome Project. We found that the proposed hybrid method offers improved accuracy with phantom data and more biologically plausible topographic organization and higher reliability with in vivo data. This demonstrates the benefits of combining tractography approaches and indicates opportunities for integrating reinforcement learning strategies into tractograpy algorithms.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
       "categories": [
         "cs.CV",
-        "cs.AI",
-        "cs.LG",
-        "q-bio.QM",
-        "q-bio.SC"
+        "q-bio.QM"
       ],
       "primaryCategory": "cs.CV",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29218v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29218v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32600v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32600v1",
       "doi": null
     },
     {
-      "id": "2612.29175",
-      "title": "Combining vine copulas and machine learning for postprocessing of temperature forecasts",
+      "id": "2612.32532",
+      "title": "Snapshot 3D Fluorescence Microscopy by PSF Engineering",
       "authors": [
-        "Ioannis Konstantinos Seisopoulos",
-        "Ferdinand Buchner",
-        "David Jobst",
-        "Annette Möller",
-        "Claudia Czado"
+        "Danielle Sapir",
+        "Ori Refael Cohen",
+        "Leen Ileimi",
+        "Noam Zoref",
+        "Onit Alalouf",
+        "Yoav Shechtman"
       ],
-      "abstract": "To quantify the uncertainty in numerical weather prediction (NWP) forecasts, ensemble prediction systems are utilized in operational weather forecasting. Although ensembles of NWP forecasts continuously improve, they suffer from systematic bias and dispersion errors. To obtain well calibrated and sharp predictive probability distributions, statistical postprocessing methods are applied to NWP output. While earlier postprocessing methods relied on classical statistical regression models, more flexible machine learning based approaches such as distributional neural networks (DRNs) have emerged over the past years. This work introduces a novel postprocessing approach that combines neural networks with the distributional flexibility of D-vine copulas. The new method is therefore called D-vine regression network (DVRN). We illustrate its performance for postprocessing of temperature by revisiting the EUPPBench comparison on a common data set. The DVRN approach is compared to three of the benchmark methods from the original benchmark and shows superior performance, especially for stations with higher altitude situated in more complex terrain.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
+      "abstract": "Three-dimensional fluorescence microscopy trades acquisition speed and phototoxicity against axial coverage, which limits volumetric imaging of live, dynamic samples. We present genZ, a snapshot 3D microscopy framework that combines point-spread-function (PSF) engineering, with a deep learning network that reconstructs a 16-plane z-stack from one or two 2D frames in a single forward pass. genZ is trained on the largest paired experimental dataset to date of PSF-encoded and conventionally scanned z-stacks, which we provide here, and learns the acquisition plane of the system jointly with the network (zSelect). A physics-informed consistency constraint of repropagating through a model of the experimental PSF improves single-frame reconstruction from the PSF-encoded channel, and a dual-channel configuration, which acquires a standard and a PSF-encoded frame simultaneously, preserves near-focus detail while sustaining reconstruction farther from focus, enabling volumetric reconstruction of a live-cell time-lapse without z-scanning. Using a differentiable forward model, we also learn the phase mask end-to-end: masks learned for mitochondria, microtubules or both converge in simulation to one family of compact, depth-encoding PSFs that reconstruct better than a classical Tetrapod mask and generalize across structures. The method is also demonstrated to work on a second microscope via retraining, showing that genZ offers an accessible, scalable route to snapshot 3D imaging of live cells.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "categories": [
+        "eess.IV",
+        "q-bio.QM"
+      ],
+      "primaryCategory": "eess.IV",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32532v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32532v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32519",
+      "title": "Money, Deficits and Inflation in Argentina: Evidence from Bayesian Networks",
+      "authors": [
+        "Daniela Agostina Gonzalez",
+        "Rodrigo García Arancibia",
+        "Ricardo Luis Descalzi"
+      ],
+      "abstract": "Inflation remains one of the main macroeconomic problems in many emerging economies. Argentina is a paradigmatic case, with persistently high inflation over the past two decades and an unresolved debate on its causes. Two views dominate this debate: one regards inflation as an essentially monetary phenomenon, while the other places its origin in fiscal deficits and their monetary financing. This paper proposes a new framework to contrast competing theories of inflation using Bayesian networks. Each theory is represented as a directed acyclic graph that encodes the relationships it postulates and is confronted with the structure learned from the data, without imposing a functional form or a causal ordering a priori. To adapt this framework to macroeconomic time series, we develop extensions for inference under serial dependence and for lagged variables, and introduce a directional arc strength measure that assesses how stable the orientation of each link is. We apply the framework to monthly data over 2003-2024. The data support the fiscal monetization channel and a role for real money balances through inflation expectations, whereas the direct money-inflation link is directionally fragile and external channels act as consequences rather than drivers of inflation. Once lags are included, inertia emerges as the most robust feature of price dynamics. These results suggest that ending the monetary financing of deficits is necessary but not sufficient for disinflation, which also requires anchoring expectations and breaking inflation inertia.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "categories": [
+        "stat.AP",
+        "cs.LG",
+        "econ.GN",
+        "stat.OT"
+      ],
+      "primaryCategory": "stat.AP",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32519v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32519v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32504",
+      "title": "Two-sample testing of high-dimensional means under sparse and unequal missing patterns",
+      "authors": [
+        "Shiv Kumar Yadav"
+      ],
+      "abstract": "We propose a test for the equality of two high-dimensional mean vectors when both samples contain missing observations. The test statistic is a sum, over coordinates, of $U$-statistics built only from observed pairs, where every sum is normalised by the number of observed pairs entering it rather than by the sample sizes. As a consequence the statistic is an exactly unbiased estimator of $\\|μ^X-μ^Y\\|_2^2$ conditionally on the missing pattern, it is invariant to a common location shift, and its null distribution does not depend on the (possibly different) missingness probabilities of the two samples. We show that normalising by sample sizes, the natural two-sample analogue of existing one-sample procedures, produces a non-vanishing bias under the null hypothesis whenever the two samples have different missingness rates, so that its size tends to one. The proposed statistic is standardised by its conditional variance given the observed missing pattern, for which we construct a ratio-consistent estimator. Asymptotic normality is established when the dimension grows proportionally with the sample sizes, under only finite $(2+ζ)$th moments for some $ζ>0$, non-identically distributed observations, unequal covariance matrices, weak dependence among coordinates described by geometric $α$-mixing, and sparse missing patterns in which the observation probabilities may tend to one. We prove that the test has asymptotically correct size and is consistent, and a simulation study with heavy-tailed bilinear and random-coefficient autoregressive models confirms the theory. In an application to EEG recordings of $45$ control and $77$ alcoholic subjects with $p=128$ features and about $16\\%$ of the trials missing, the proposed test agrees closely with its permutation calibration, while mean imputation followed by the Chen--Qin test produces a spurious rejection.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "categories": [
+        "stat.ME"
+      ],
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32504v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32504v1",
+      "doi": null
+    },
+    {
+      "id": "2612.32477",
+      "title": "Augmented Truncated Policy Gradients for Quickback Experiments",
+      "authors": [
+        "William McCloskey",
+        "Wenqian Xing",
+        "Ashwinkumar Badanidiyuru",
+        "Eric Becker",
+        "Chris Harris",
+        "Stefan Wager",
+        "Ramesh Johari"
+      ],
+      "abstract": "Switchback experiments are widely used to evaluate marketplace interventions in the presence of interference. Conventional switchbacks require the treatment-switching frequency to be simultaneously slow enough to mitigate carryover bias and fast enough to control variance and preserve operational flexibility; and as such choosing this treatment-switching frequency is challenging. Quickback experiments are like conventional switchbacks, but re-randomize treatment much faster and at intervals too short for the marketplace to stabilize, e.g., every few minutes. Johari, Peng and Xing (2025) showed that a truncated policy gradient estimator could be used to identify an approximation to the global average treatment effect from quickbacks. Here, we consider an augmented truncated policy gradient (ATPG) estimator, which uses predictions of truncated returns based on the observed pre-assignment history as control variates. We characterize the variance reduction from augmentation, and extend asymptotic normality and valid confidence intervals to the augmented estimator with delayed outcomes. For empirical validation, we conduct two-week quickback experiments in the Uber marketplace and evaluate the ATPG estimator across 48 metric-intervention pairs. With a strong predictor, the ATPG estimator gives confidence intervals a median 5.3 times narrower than without augmentation, and the resulting quickback analyses have comparable statistical properties to conventional analyses of status-quo switchback experiments and support similar operational decisions. Our findings suggest that quickback experiments, combined with the ATPG estimator, offer a statistically comparable and operationally flexible alternative to conventional switchback experiments.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
       "categories": [
         "stat.AP"
       ],
       "primaryCategory": "stat.AP",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29175v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29175v1",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32477v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32477v1",
       "doi": null
     },
     {
-      "id": "2612.29139",
-      "title": "The size of permutation-calibrated specification tests under heteroscedasticity, and a sign-flip remedy",
+      "id": "2612.32471",
+      "title": "The Geography of Synthetic Control under Spatial Confounding and Interference",
       "authors": [
-        "Marcell Molnár",
-        "Zoltán Madari"
+        "Giulio Grossi"
       ],
-      "abstract": "Residual-based specification tests are often calibrated by permuting residuals, which is exact when the residuals are exchangeable. For tests that project held-out residuals onto a direction learned from the other half of the sample, and for fixed-dimensional quadratic statistics such as spline sieves, we give the limiting size of this calibration under heteroscedasticity in closed form. The size exceeds the nominal level by an amount determined by how the test direction, or the test features, covary with the conditional variance. The amount can be estimated, with a standard error, from the data at hand, and a local-power expansion shows that the same factor distorts the power of the permutation test. Calibration by random sign flips removes the problem: it needs no variance model and is asymptotically valid under the heteroscedastic conditional-mean null, provided no single held-out observation dominates the direction, a condition that can be checked. In simulations both the theory and its plug-in estimate match the observed sizes, and diabetes progression data illustrate the diagnostic.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
+      "abstract": "In many applications, the synthetic control method is applied to units that represent places, such as municipalities or states. In such settings, multiple combinations of weights may achieve a similar pre-treatment fit, but the localization of the synthetic control is usually different. This difference matters in terms of reconstruction error, and bias due to the possible spillovers. In this paper, we bound the error of a synthetic control by the sum of a residual term, a spatial term and a spillover term. We study how the synthetic control location affects all of them and what are the tensions in minimizing each part. Using the bound, we also derive a partial identification region and a breakdown frontier. We then propose the spatial-and-spillover synthetic control (2S-Synth), which uses the location of the donors to reduce the error without increasing the exposure to spillovers. In addition, a synthetic control centred on the treated unit may be easier to interpret. We compare 2S-Synth with canonical SCM and show in which scenarios each strategy is preferable. In simulations, the largest gains arise when a post-treatment shock varies linearly over space. Finally, we apply the method in an intervention where this location-based trade-off may matter: the policy against deforestation introduced in Brazil in 2008.",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
       "categories": [
-        "stat.ME",
-        "econ.EM",
-        "math.ST"
-      ],
-      "primaryCategory": "stat.ME",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29139v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29139v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29045",
-      "title": "Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories",
-      "authors": [
-        "Maia S. Kapur",
-        "Bram Stone",
-        "Angela Cintolesi",
-        "Timothy Boe"
-      ],
-      "abstract": "Many self-driving laboratories (SDLs) for the life sciences conduct experiments in multi well plates, presenting the risk of plate-to-plate variation (known as batch effects). These effects impact how well artificial intelligence-based algorithms automatically select new experiments. However, the field does not yet have diagnostics with known error rates for monitoring closed-loop experiments for batch effects, despite several common techniques for pre-processing plate data. We explore how batch effects, and standard ways of correcting for them, change outcomes in an AI-driven SDL, and the detection performance of 37 candidate diagnostics. We built a closed-loop simulator calibrated to published wet-lab data. We ran 27,000 campaigns crossing batch effect levels, pre-processing methods and learner-acquisition architectures including BacterAI and ART and scored diagnostic performance as well as total regret (missed discoveries versus a baseline). We found that data pre-processing methods impaired model accuracy and performance as much as the batch effect. For example, per-plate centering removed the batch effect but cost ART a fixed 19 percent of discoveries at every magnitude, including zero, by discarding real between-cycle signal. Rank-based diagnostics detected batch effects in every pipeline. Interval-based diagnostics tracked losses in target variables only for learners without an explicit plate term. Whether a diagnostic reads raw or processed data therefore decides what it detects, so the trigger points for each diagnostic should be specified for individual architectures (or a uniform processing approach determined). Closed-loop simulation may supply the context-specific null distributions needed to choose a correction strategy and deploy live monitors in autonomous biological laboratories.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "q-bio.QM",
-        "cs.AI"
-      ],
-      "primaryCategory": "q-bio.QM",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29045v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29045v1",
-      "doi": null
-    },
-    {
-      "id": "2612.29006",
-      "title": "Feature-Based Transfer Learning via Dependence-Adjusted False Negative Control",
-      "authors": [
-        "Xinge Jessie Jeng",
-        "Jingtian Bai"
-      ],
-      "abstract": "Transfer learning improves prediction in a target domain by leveraging information from related source domains. We study a feature-based transfer framework for high-dimensional linear regression that uses only source-domain summary statistics. Source information is first used to construct a reduced predictor set through false negative control (FNC), after which the retained predictors are refitted in the target domain using ridge or ridgeless regression. We develop a general prediction theory for subset-based feature transfer and derive explicit results for ridge and ridgeless regression. The theory identifies target signal retention and reduced model dimension as the key quantities governing prediction improvement, and gives estimator-specific conditions under which the benefit of dimension reduction outweighs the loss from missing target signals. Guided by these results, we develop a dependence-adjusted FNC procedure that exploits arbitrary covariance dependence among source-domain summary statistics to improve weak-signal recovery while keeping the reduced model compact. We also establish end-to-end theoretical guarantees for the resulting transfer procedures. Simulations show that the proposed dependence-adjusted FNC+Ridge and FNC+Ridgeless methods outperform benchmark approaches across sparse and dense models with independent and correlated predictors, especially when source and target domains have substantial signal overlap. The results provide a theoretical foundation and practical framework for feature-based transfer learning using source-domain summary statistics.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "categories": [
-        "stat.ML",
-        "cs.LG",
         "stat.ME"
       ],
-      "primaryCategory": "stat.ML",
-      "pdfUrl": "https://arxiv.org/pdf/2612.29006v1",
-      "arxivUrl": "http://arxiv.org/abs/2612.29006v1",
+      "primaryCategory": "stat.ME",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32471v1",
+      "arxivUrl": "http://arxiv.org/abs/2612.32471v1",
       "doi": null
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-21T05:09:57.273Z",
+    "lastUpdated": "2026-12-22T06:26:35.637Z",
     "totalPapers": 50,
     "categories": [
       "stat.ME",
@@ -1038,6 +1009,6 @@
       "econ.EM",
       "q-bio.QM"
     ],
-    "queryDate": "2026-12-21"
+    "queryDate": "2026-12-22"
   }
 }
